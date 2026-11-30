@@ -37,12 +37,12 @@ export function Collections({ onExplore }: Props) {
           onClick={() => setSide(t.id)}
           className={cn(
             'relative pb-2 text-[1.05rem] transition-colors duration-500',
-            side === t.id ? 'text-maroon' : 'text-stone hover:text-maroon',
+            side === t.id ? 'text-ink' : 'text-stone hover:text-ink',
           )}
         >
           {t.label} <span className="text-[0.75rem] align-top tabular-nums">({String(collections[t.id].length).padStart(2, '0')})</span>
           {side === t.id && (
-            <motion.span layoutId="collections-underline" className="absolute inset-x-0 bottom-0 h-0.5 bg-gold" transition={{ duration: reduced ? 0 : 0.5, ease }} />
+            <motion.span layoutId="collections-underline" className="absolute inset-x-0 bottom-0 h-px bg-ink" transition={{ duration: reduced ? 0 : 0.5, ease }} />
           )}
         </button>
       ))}
@@ -115,7 +115,7 @@ export function Collections({ onExplore }: Props) {
 
         {/* For couples */}
         <Reveal className="mt-16 md:mt-24">
-          <div className="relative overflow-hidden bg-maroon-deep text-ivory">
+          <div className="relative overflow-hidden bg-ink text-ivory">
             <img
               src={imageSrc(couples.image, 1600)}
               alt={couples.alt}
@@ -123,10 +123,10 @@ export function Collections({ onExplore }: Props) {
               decoding="async"
               className="absolute inset-0 size-full object-cover object-[50%_28%] opacity-75 md:left-auto md:w-[58%]"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-maroon-deep via-maroon-deep/85 to-maroon-deep/0 md:via-maroon-deep/60" />
+            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/0 md:via-ink/60" />
             <div className="relative flex min-h-[460px] flex-col justify-between gap-12 px-6 py-10 md:min-h-[520px] md:flex-row md:items-end md:px-12 md:py-12">
               <div className="max-w-lg">
-                <p className="text-[0.8125rem] tracking-[0.08em] text-gold uppercase">{couples.eyebrow}</p>
+                <p className="text-[0.8125rem] text-ivory/60">{couples.eyebrow}</p>
                 <h3 className="display mt-4 text-[clamp(2.2rem,4.4vw,4rem)]">
                   {couples.heading.map((line, i) => (
                     <span key={i} className="block">

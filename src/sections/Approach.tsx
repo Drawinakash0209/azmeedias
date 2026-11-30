@@ -1,6 +1,4 @@
 import { useContent } from '../content/context'
-import { isDark } from '../content/theme'
-import { RingsDivider } from '../components/ui/Ornament'
 import { AnchorLink } from '../components/ui/AnchorLink'
 import { button } from '../components/ui/Button'
 import { imageSrc } from '../components/ui/ParallaxImage'
@@ -26,7 +24,6 @@ export function Approach() {
 
       {approach.rows.map((row, i) => {
         const photoFirst = i % 2 === 1
-        const dark = isDark(row.tone)
         return (
           <div key={i} className="grid md:grid-cols-2">
             {/* Text panel */}
@@ -34,7 +31,7 @@ export function Approach() {
               className={cn('relative flex flex-col px-6 py-10 md:aspect-[8/9] md:px-10 md:py-10', photoFirst && 'md:order-2')}
               style={{ backgroundColor: row.tone }}
             >
-              <p className={cn('text-[0.8125rem] tracking-[0.08em] uppercase', dark ? 'text-gold' : 'text-maroon-deep/80')}>{row.label}</p>
+              <p className="text-[0.8125rem] tracking-[0.02em] text-ink/70 uppercase">{row.label}</p>
 
               <div className="flex flex-1 flex-col items-center justify-center gap-10 py-12 text-center md:py-0">
                 <ParallaxImage
@@ -43,12 +40,12 @@ export function Approach() {
                   sizes="(min-width: 768px) 14vw, 40vw"
                   className="aspect-[3/4] w-[42%] max-w-[220px] md:w-[30%]"
                 />
-                <Reveal as="p" className={cn('max-w-sm text-[1rem] leading-[1.7] md:text-[1.05rem]', dark ? 'text-ivory/90' : 'text-ink/85')}>
+                <Reveal as="p" className="max-w-sm text-[1rem] leading-[1.7] text-ink/85 md:text-[1.05rem]">
                   {row.text}
                 </Reveal>
               </div>
 
-              <p className={cn('text-[0.8125rem] tabular-nums', dark ? 'text-ivory/60' : 'text-ink/60')}>({String(i + 1).padStart(2, '0')})</p>
+              <p className="text-[0.8125rem] text-ink/60 tabular-nums">({String(i + 1).padStart(2, '0')})</p>
             </div>
 
             {/* Photograph */}
@@ -66,8 +63,7 @@ export function Approach() {
 
       {/* Statement */}
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-14 text-center md:px-10 md:pt-32 md:pb-16">
-        <RingsDivider className="mb-6" />
-        <p className="font-serif text-[1.4rem] text-maroon">{site.name}</p>
+        <p className="font-serif text-[1.4rem]">{site.name}</p>
         <RevealText
           as="p"
           className="display mx-auto mt-8 max-w-4xl text-[clamp(2.3rem,5vw,4.6rem)]"

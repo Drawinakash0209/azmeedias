@@ -7,7 +7,6 @@ import { ParallaxImage } from '../components/ui/ParallaxImage'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { useContent } from '../content/context'
-import { Jasmine } from '../components/ui/Ornament'
 
 /** Words darken one by one as the statement scrolls through the viewport. */
 function Statement({ statement }: { statement: string }) {
@@ -44,7 +43,7 @@ function Statement({ statement }: { statement: string }) {
 
 function TextLink({ to, children }: { to: string; children: string }) {
   return (
-    <AnchorLink to={to} className="group inline-flex items-center gap-1.5 text-[0.875rem] text-maroon">
+    <AnchorLink to={to} className="group inline-flex items-center gap-1.5 text-[0.875rem]">
       <span className="link-line">{children}</span>
       <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </AnchorLink>
@@ -59,7 +58,6 @@ export function Intro() {
     <section id="about" aria-labelledby="about-title" className="bg-paper">
       <SectionBar index="01" label={intro.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
-        <Jasmine className="mb-10 size-10 text-gold md:mb-12" />
         <Statement statement={intro.statement} />
 
         {/* Ruled three-column grid, after the reference layout */}

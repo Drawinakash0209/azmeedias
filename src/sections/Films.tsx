@@ -14,17 +14,17 @@ export function Films() {
   if (!featured) return null
 
   return (
-    <section id="films" aria-labelledby="films-title" className="bg-tea text-ivory">
+    <section id="films" aria-labelledby="films-title" className="bg-paper">
       <SectionBar index="05" label={films.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
-        <SectionHeading id="films-title" lines={films.heading} text={films.text} dark />
+        <SectionHeading id="films-title" lines={films.heading} text={films.text} />
 
         <div className="mt-14 grid gap-6 md:mt-20 md:grid-cols-12">
           <Reveal className="md:col-span-8">
             <VideoCard video={featured} onPlay={setPlaying} className="aspect-video" />
             <p className="mt-3 flex justify-between text-[0.8125rem]">
               <span>{featured.title}</span>
-              <span className="text-gold tabular-nums">(01)</span>
+              <span className="text-stone tabular-nums">(01)</span>
             </p>
           </Reveal>
           <div className="grid gap-6 md:col-span-4">
@@ -33,7 +33,7 @@ export function Films() {
                 <VideoCard video={v} onPlay={setPlaying} className="aspect-video" />
                 <p className="mt-3 flex justify-between text-[0.8125rem]">
                   <span>{v.title}</span>
-                  <span className="text-gold tabular-nums">({String(i + 2).padStart(2, '0')})</span>
+                  <span className="text-stone tabular-nums">({String(i + 2).padStart(2, '0')})</span>
                 </p>
               </Reveal>
             ))}

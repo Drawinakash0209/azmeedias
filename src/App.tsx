@@ -5,7 +5,6 @@ import { QuickContact } from './components/QuickContact'
 import { Navigation } from './sections/Navigation'
 import { Hero } from './sections/Hero'
 import { Intro } from './sections/Intro'
-import { Ceremonies } from './sections/Ceremonies'
 import { Collections } from './sections/Collections'
 import { Approach } from './sections/Approach'
 import { Process } from './sections/Process'
@@ -36,7 +35,6 @@ export default function App() {
         <Hero />
         {/* Who we are, what we make, the work itself, how it is made for you, then booking. */}
         <Intro />
-        <Ceremonies />
         <Approach />
         <Collections onExplore={setEnquiry} />
         <Lookbook />

@@ -8,12 +8,10 @@ import '@fontsource/bodoni-moda/latin-400.css'
 import './index.css'
 import App from './App'
 import { ContentProvider, loadContent } from './content/context'
-import { applyTheme } from './content/theme'
 
 // The page waits for the published content before its first render, so the scroll animations are
 // set up once, on the final text and images.
 loadContent().then((content) => {
-  applyTheme(content.theme)
   document.title = content.site.seoTitle
   document.querySelector('meta[name="description"]')?.setAttribute('content', content.site.seoDescription)
 

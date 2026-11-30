@@ -49,8 +49,6 @@ export const defaultContent = {
     descriptor: 'Bridal & Groom Couture',
     tagline: 'Elegance, Tailored to You.',
     location: 'Sri Lanka',
-    /** Shown above the name in the opening film and in the footer. Empty hides it. */
-    greeting: 'ආයුබෝවන් · வணக்கம்',
     /** Display phone number, e.g. '+94 77 123 4567'. Empty shows a placeholder. */
     phone: '',
     /** WhatsApp number in international format */
@@ -60,15 +58,6 @@ export const defaultContent = {
     seoTitle: 'Azmeedia | Bridal & Groom Designing & Tailoring',
     seoDescription:
       'Azmeedia designs and tailors bespoke bridal and groom wear in Sri Lanka. Bridal couture, traditional bridal, wedding suits and classic tailoring. Elegance, tailored to you.',
-  },
-
-  /** Accent colours used across the site (see src/content/theme.ts). */
-  theme: {
-    maroon: '#7a1a2e',
-    maroonDeep: '#3f0c18',
-    gold: '#c5a059',
-    tea: '#1d4a3a',
-    blush: '#f4ddd3',
   },
 
   nav: {
@@ -112,12 +101,6 @@ export const defaultContent = {
     } as Photo,
   },
 
-  /** The moving ribbon of wedding ceremonies under the introduction. Empty list hides it. */
-  ceremonies: {
-    eyebrow: 'Dressing couples for every Sri Lankan wedding',
-    items: ['Engagement', 'Wedding day', 'Going-away', 'Reception', 'Homecoming', 'Pre-shoot'],
-  },
-
   approach: {
     bar: 'Our approach',
     rows: [
@@ -129,7 +112,7 @@ export const defaultContent = {
         image: 'bridal-couture',
         alt: 'A bride in an ornate blue and gold outfit with jewellery',
         position: '50% 25%',
-        tone: '#d6bb85',
+        tone: '#d6cdbf',
       },
       {
         label: 'The craft',
@@ -139,7 +122,7 @@ export const defaultContent = {
         image: 'couple-lehenga',
         alt: 'A groom in a white sherwani embracing a bride in red and cream',
         position: '50% 30%',
-        tone: '#7a1a2e',
+        tone: '#cfcbc3',
       },
       {
         label: 'The experience',
@@ -149,7 +132,7 @@ export const defaultContent = {
         image: 'bridal-redgold',
         alt: 'A bride in pink and red with gold jewellery and a veil',
         position: '50% 30%',
-        tone: '#1d4a3a',
+        tone: '#d3c8b6',
       },
     ] as ApproachRow[],
     statement: ['Wedding clothes made', 'around real couples'],

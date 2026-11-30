@@ -48,13 +48,13 @@ export function Faq() {
                       onClick={() => setOpen(isOpen ? null : i)}
                       className="grid w-full grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-[4rem_1fr_auto] md:py-7"
                     >
-                      <span className="text-[0.8125rem] text-maroon tabular-nums">({String(i + 1).padStart(2, '0')})</span>
+                      <span className="text-[0.8125rem] text-stone tabular-nums">({String(i + 1).padStart(2, '0')})</span>
                       <span className="text-[1.15rem] leading-snug tracking-[-0.02em] md:text-[1.35rem]">{f.q}</span>
                       <Plus
                         size={20}
                         strokeWidth={1.25}
                         aria-hidden="true"
-                        className={cn('text-maroon transition-transform duration-500 ease-lux', isOpen && 'rotate-45')}
+                        className={cn('transition-transform duration-500 ease-lux', isOpen && 'rotate-45')}
                       />
                     </button>
                   </h3>

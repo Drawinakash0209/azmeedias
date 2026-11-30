@@ -93,24 +93,11 @@ export const sections: Section[] = [
       { kind: 'text', key: 'descriptor', label: 'Short line under the name' },
       { kind: 'text', key: 'tagline', label: 'Tagline' },
       { kind: 'text', key: 'location', label: 'Location' },
-      { kind: 'text', key: 'greeting', label: 'Greeting', help: 'Shown over the opening film and in the footer, e.g. ආයුබෝවන් · வணக்கம். Leave empty to hide it.' },
       { kind: 'text', key: 'phone', label: 'Phone number', placeholder: '+94 77 123 4567', help: 'Used for the Call buttons. Leave empty to show a placeholder.' },
       { kind: 'text', key: 'whatsapp', label: 'WhatsApp number', placeholder: '+94 77 123 4567', help: 'International format, including +94.' },
       { kind: 'text', key: 'instagram', label: 'Instagram profile link', placeholder: 'https://instagram.com/yourhandle' },
       { kind: 'text', key: 'seoTitle', label: 'Browser tab & Google title' },
       { kind: 'textarea', key: 'seoDescription', label: 'Google description', rows: 3 },
-    ],
-  },
-  {
-    id: 'theme',
-    title: 'Colours',
-    description: 'The accent colours used across the site. Click a swatch to change it, or type a #code. Use “Original wording” above to go back to the original colours.',
-    fields: [
-      { kind: 'color', key: 'maroon', label: 'Maroon', help: 'Section headers, buttons, numbers.' },
-      { kind: 'color', key: 'maroonDeep', label: 'Deep maroon', help: 'Footer, booking banner, menu on phones.' },
-      { kind: 'color', key: 'gold', label: 'Gold', help: 'Jasmine and ring ornaments, highlights, the opening film button.' },
-      { kind: 'color', key: 'tea', label: 'Tea green', help: 'Background of the Films section.' },
-      { kind: 'color', key: 'blush', label: 'Blush', help: 'Background of the Reviews section. Keep it light.' },
     ],
   },
   {
@@ -165,15 +152,6 @@ export const sections: Section[] = [
     ],
   },
   {
-    id: 'ceremonies',
-    title: 'Ceremonies band',
-    description: 'The moving maroon ribbon of wedding ceremonies under the introduction.',
-    fields: [
-      { kind: 'text', key: 'eyebrow', label: 'Line above the ribbon' },
-      { kind: 'lines', key: 'items', label: 'Ceremonies', help: 'One per line. Leave empty to hide the band.', rows: 6 },
-    ],
-  },
-  {
     id: 'approach',
     title: 'Our approach',
     description: 'Coloured panels with photos, a statement and the moving strip of photos.',
@@ -188,7 +166,7 @@ export const sections: Section[] = [
         fields: [
           { kind: 'text', key: 'label', label: 'Label' },
           { kind: 'textarea', key: 'text', label: 'Text', rows: 3 },
-          { kind: 'color', key: 'tone', label: 'Panel colour', help: 'The text turns light or dark automatically to stay readable.' },
+          { kind: 'color', key: 'tone', label: 'Panel colour' },
           { kind: 'image', key: 'inset', label: 'Small photo' },
           { kind: 'text', key: 'insetAlt', label: 'Small photo description' },
           { kind: 'image', key: 'image', label: 'Large photo', positionKey: 'position' },

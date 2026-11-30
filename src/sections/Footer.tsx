@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { AtSign, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react'
 import { navLinks, placeholders, safeUrl, telUrl, whatsappUrl } from '../config/site'
 import { useContent } from '../content/context'
-import { GarlandBorder } from '../components/ui/Ornament'
 import { AnchorLink } from '../components/ui/AnchorLink'
 
 type Item = { icon: LucideIcon; label: string; value: ReactNode; href?: string; external?: boolean; pending?: boolean }
@@ -34,10 +33,7 @@ export function Footer() {
   ]
 
   return (
-    <footer id="contact" aria-labelledby="contact-title" className="bg-maroon-deep text-ivory">
-      <div className="pt-3">
-        <GarlandBorder />
-      </div>
+    <footer id="contact" aria-labelledby="contact-title" className="bg-night text-ivory">
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-10 md:px-10 md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
@@ -51,7 +47,6 @@ export function Footer() {
             <p className="mt-6 max-w-xs text-[0.95rem] leading-[1.6] text-ivory/60">
               {site.descriptor}, {site.location}. {site.tagline}
             </p>
-            {site.greeting && <p className="mt-4 text-[1.05rem] text-gold">{site.greeting}</p>}
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
@@ -77,7 +72,7 @@ export function Footer() {
             <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {contacts.map(({ icon: Icon, label, value, href, external, pending }) => (
                 <li key={label} className="flex gap-4">
-                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
+                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-ivory/20 text-ivory/80">
                     <Icon size={15} strokeWidth={1.4} aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
@@ -112,7 +107,7 @@ export function Footer() {
 
       {/* Oversized wordmark, cut off by the bottom edge */}
       <div aria-hidden="true" className="overflow-hidden">
-        <p className="-mb-[0.22em] text-center font-serif text-[19vw] leading-[0.9] tracking-[-0.03em] whitespace-nowrap text-gold/90">
+        <p className="-mb-[0.22em] text-center font-serif text-[19vw] leading-[0.9] tracking-[-0.03em] whitespace-nowrap text-ivory/90">
           {site.name}
         </p>
       </div>

@@ -271,13 +271,6 @@ export function Hero() {
 
             {/* Final reveal. In scrub mode it arrives with the last shot; otherwise it is the whole hero. */}
             <div data-final className="max-w-full">
-              {site.greeting && (
-                <p className="mb-3 overflow-hidden">
-                  <span data-final-line className="block text-[1.05rem] text-gold">
-                    {site.greeting}
-                  </span>
-                </p>
-              )}
               <p className="overflow-hidden">
                 <span data-final-line className="block text-[0.875rem] text-ivory/70">
                   {`${site.descriptor} · ${site.location}`}
@@ -300,7 +293,7 @@ export function Hero() {
                   “{site.tagline}”
                 </p>
                 <div data-final-fade>
-                  <AnchorLink to="collections" className={button('gold')}>
+                  <AnchorLink to="collections" className={button('light')}>
                     {hero.button}
                   </AnchorLink>
                 </div>

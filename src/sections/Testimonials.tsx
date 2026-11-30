@@ -30,7 +30,7 @@ export function Testimonials() {
           type="button"
           onClick={() => go(d)}
           aria-label={d < 0 ? 'Previous reviews' : 'Next reviews'}
-          className="flex size-12 items-center justify-center rounded-full border border-maroon/40 text-maroon transition-colors duration-500 hover:border-maroon hover:bg-maroon hover:text-ivory"
+          className="flex size-12 items-center justify-center rounded-full border border-ink/30 transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-paper"
         >
           {d < 0 ? <ArrowLeft size={17} strokeWidth={1.25} /> : <ArrowRight size={17} strokeWidth={1.25} />}
         </button>
@@ -39,7 +39,7 @@ export function Testimonials() {
   )
 
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="bg-blush">
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-cream">
       <SectionBar index="07" label={reviews.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading id="reviews-title" lines={reviews.heading}
@@ -59,7 +59,7 @@ export function Testimonials() {
                 {t.kind === 'video' ? (
                   <VideoCard video={t.video ?? { title: t.name }} onPlay={setPlaying} className="aspect-[9/16]" />
                 ) : (
-                  <blockquote className="text-[1.3rem] leading-[1.4] tracking-[-0.02em] text-maroon-deep md:text-[1.45rem]">“{t.quote}”</blockquote>
+                  <blockquote className="text-[1.3rem] leading-[1.4] tracking-[-0.02em] md:text-[1.45rem]">“{t.quote}”</blockquote>
                 )}
                 <p className="flex items-baseline justify-between gap-4 text-[0.875rem]">
                   <span>{t.name}</span>

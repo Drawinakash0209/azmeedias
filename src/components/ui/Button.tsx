@@ -1,12 +1,11 @@
 import { cn } from '../../lib/cn'
 
-type Variant = 'dark' | 'light' | 'gold' | 'outline' | 'outline-light'
+type Variant = 'dark' | 'light' | 'outline' | 'outline-light'
 
 const variants: Record<Variant, string> = {
-  dark: 'bg-maroon text-ivory hover:bg-maroon-deep',
-  light: 'bg-ivory text-maroon-deep hover:bg-gold hover:text-ink',
-  gold: 'bg-gold text-ink hover:bg-ivory',
-  outline: 'border border-maroon/40 text-maroon hover:border-maroon hover:bg-maroon hover:text-ivory',
+  dark: 'bg-ink text-paper hover:bg-gold-deep',
+  light: 'bg-ivory text-ink hover:bg-gold',
+  outline: 'border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-paper',
   'outline-light': 'border border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink',
 }
 
@@ -30,7 +29,7 @@ export const circle = (dark = false, className?: string) =>
     'inline-flex size-28 shrink-0 items-center justify-center rounded-full border text-center text-[0.95rem] leading-tight md:size-36 md:text-[1.05rem]',
     'transition-[background-color,color,border-color,transform] duration-700 ease-lux hover:scale-[1.04]',
     dark
-      ? 'border-gold/80 text-ivory hover:border-gold hover:bg-gold hover:text-ink'
-      : 'border-maroon/50 text-maroon hover:border-maroon hover:bg-maroon hover:text-ivory',
+      ? 'border-ivory/60 text-ivory hover:border-ivory hover:bg-ivory hover:text-ink'
+      : 'border-ink/40 text-ink hover:border-ink hover:bg-ink hover:text-paper',
     className,
   )
