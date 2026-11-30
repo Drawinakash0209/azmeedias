@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { testimonials, type Video } from '../data/content'
+import type { Video } from '../content/defaults'
+import { useContent } from '../content/context'
 import { VideoCard } from '../components/VideoCard'
 import { VideoLightbox } from '../components/VideoLightbox'
 import { Reveal } from '../components/ui/Reveal'
@@ -9,6 +10,7 @@ import { cn } from '../lib/cn'
 
 /** Customer reviews: phone-shaped video cards and text cards in one swipeable row. */
 export function Testimonials() {
+  const { reviews } = useContent()
   const track = useRef<HTMLUListElement>(null)
   const [playing, setPlaying] = useState<Video | null>(null)
   const close = useCallback(() => setPlaying(null), [])
@@ -38,14 +40,14 @@ export function Testimonials() {
 
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="bg-cream">
-      <SectionBar index="07" label="Reviews" />
+      <SectionBar index="07" label={reviews.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
-        <SectionHeading id="reviews-title" lines={['What our clients say']}
-          text="From brides and grooms we have dressed." aside={<div className="hidden sm:block">{arrows}</div>} />
+        <SectionHeading id="reviews-title" lines={reviews.heading}
+          text={reviews.text} aside={<div className="hidden sm:block">{arrows}</div>} />
 
         <Reveal>
           <ul ref={track} className="no-scrollbar mt-14 flex snap-x snap-mandatory overflow-x-auto border-y border-ink/15 md:mt-20" aria-label="Client reviews">
-            {testimonials.map((t, i) => (
+            {reviews.items.map((t, i) => (
               <li
                 key={i}
                 className={cn(
@@ -55,7 +57,7 @@ export function Testimonials() {
                 )}
               >
                 {t.kind === 'video' ? (
-                  <VideoCard video={t.video} onPlay={setPlaying} className="aspect-[9/16]" />
+                  <VideoCard video={t.video ?? { title: t.name }} onPlay={setPlaying} className="aspect-[9/16]" />
                 ) : (
                   <blockquote className="text-[1.3rem] leading-[1.4] tracking-[-0.02em] md:text-[1.45rem]">“{t.quote}”</blockquote>
                 )}

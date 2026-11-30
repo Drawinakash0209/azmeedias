@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
-import { site } from '../config/site'
+import { useContent } from '../content/context'
 import { AnchorLink } from '../components/ui/AnchorLink'
 import { button } from '../components/ui/Button'
 import { cn } from '../lib/cn'
@@ -28,10 +28,11 @@ const FILM = {
 /** How far the visitor scrolls while the film is pinned, in viewport heights. */
 const SCROLL_LENGTH = 3
 
-const captions = [
-  { id: 'her', index: '02', label: 'For her', lines: ['Bridal gowns', 'and saris'], from: 0.14, to: 0.35 },
-  { id: 'him', index: '03', label: 'For him', lines: ['Suits cut to', 'your measurements'], from: 0.37, to: 0.475 },
-  { id: 'craft', index: '04', label: 'The workroom', lines: ['Cut, stitched and', 'finished by hand'], from: 0.495, to: 0.71 },
+/** When each caption shows. Their words are edited in the admin (content.hero.captions, in this order). */
+const captionTimes = [
+  { id: 'her', index: '02', from: 0.14, to: 0.35 },
+  { id: 'him', index: '03', from: 0.37, to: 0.475 },
+  { id: 'craft', index: '04', from: 0.495, to: 0.71 },
 ] as const
 
 /** When the opening caption leaves, and when the final reveal arrives. */
@@ -55,6 +56,8 @@ function pickMode(): Mode {
 }
 
 export function Hero() {
+  const { site, hero } = useContent()
+  const captions = captionTimes.map((t, i) => ({ ...t, ...(hero.captions[i] ?? { label: '', lines: [] }) }))
   const section = useRef<HTMLElement>(null)
   const media = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
@@ -137,7 +140,7 @@ export function Hero() {
       tl.to('[data-hint]', { opacity: 0, duration: 0.05 }, 0.03)
       tl.to('[data-caption="opening"]', { opacity: 0, y: -24, duration: 0.05, ease: 'power2.in' }, OPENING_OUT)
 
-      for (const c of captions) {
+      for (const c of captionTimes) {
         const el = `[data-caption="${c.id}"]`
         tl.fromTo(el, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.045, ease: 'power2.out' }, c.from)
         tl.to(el, { opacity: 0, y: -24, duration: 0.04, ease: 'power2.in' }, c.to - 0.04)
@@ -235,10 +238,10 @@ export function Hero() {
             {scrub && (
               <>
                 <div data-caption="opening" className="absolute inset-x-6 bottom-12 md:inset-x-12 md:bottom-16">
-                  <CaptionLabel index="01" label="Bridal & groom" intro />
+                  <CaptionLabel index="01" label={hero.openingLabel} intro />
                   <p className="display mt-5 text-[clamp(2.4rem,5.6vw,5.4rem)]">
-                    {['Wedding clothes,', 'made to measure'].map((line) => (
-                      <span key={line} className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
+                    {hero.openingLines.map((line, i) => (
+                      <span key={i} className="-mb-[0.12em] block overflow-hidden pb-[0.12em]">
                         <span data-intro-line className="block">
                           {line}
                         </span>
@@ -255,8 +258,8 @@ export function Hero() {
                   >
                     <CaptionLabel index={c.index} label={c.label} />
                     <p className="display mt-5 text-[clamp(2.4rem,5.6vw,5.4rem)]">
-                      {c.lines.map((line) => (
-                        <span key={line} className="block">
+                      {c.lines.map((line, i) => (
+                        <span key={i} className="block">
                           {line}
                         </span>
                       ))}
@@ -291,7 +294,7 @@ export function Hero() {
                 </p>
                 <div data-final-fade>
                   <AnchorLink to="collections" className={button('light')}>
-                    Explore the Collections
+                    {hero.button}
                   </AnchorLink>
                 </div>
               </div>

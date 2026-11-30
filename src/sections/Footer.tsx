@@ -1,43 +1,48 @@
 import type { ReactNode } from 'react'
 import { AtSign, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react'
-import { navLinks, placeholders, site, telUrl, whatsappUrl } from '../config/site'
+import { navLinks, placeholders, safeUrl, telUrl, whatsappUrl } from '../config/site'
+import { useContent } from '../content/context'
 import { AnchorLink } from '../components/ui/AnchorLink'
 
 type Item = { icon: LucideIcon; label: string; value: ReactNode; href?: string; external?: boolean; pending?: boolean }
 
 const instagramHandle = (url: string) => `@${url.replace(/\/+$/, '').split('/').pop()}`
 
-const contacts: Item[] = [
+export function Footer() {
+  const { site, nav, footer } = useContent()
+  const instagram = safeUrl(site.instagram)
+  const contacts: Item[] = [
   { icon: MapPin, label: 'Location', value: site.location },
-  { icon: Phone, label: 'Telephone', value: site.phone ?? placeholders.phone, href: telUrl(), pending: !site.phone },
+  { icon: Phone, label: 'Telephone', value: site.phone || placeholders.phone, href: telUrl(site.phone), pending: !site.phone },
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    value: site.whatsapp ?? placeholders.whatsapp,
-    href: site.whatsapp ? whatsappUrl() : undefined,
+    value: site.whatsapp || placeholders.whatsapp,
+    href: site.whatsapp ? whatsappUrl(site.whatsapp) : undefined,
     external: true,
     pending: !site.whatsapp,
   },
   {
     icon: AtSign,
     label: 'Instagram',
-    value: site.instagram ? instagramHandle(site.instagram) : placeholders.instagram,
-    href: site.instagram ?? undefined,
+    value: instagram ? instagramHandle(instagram) : placeholders.instagram,
+    href: instagram,
     external: true,
-    pending: !site.instagram,
+    pending: !instagram,
   },
-]
+  ]
 
-export function Footer() {
   return (
     <footer id="contact" aria-labelledby="contact-title" className="bg-night text-ivory">
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-10 md:px-10 md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <p id="contact-title" className="display text-[clamp(2.2rem,4vw,3.6rem)]">
-              Visit the
-              <br />
-              atelier
+              {footer.heading.map((line, i) => (
+                <span key={i} className="block">
+                  {line}
+                </span>
+              ))}
             </p>
             <p className="mt-6 max-w-xs text-[0.95rem] leading-[1.6] text-ivory/60">
               {site.descriptor}, {site.location}. {site.tagline}
@@ -47,7 +52,7 @@ export function Footer() {
           <nav aria-label="Footer" className="lg:col-span-2">
             <p className="text-[0.8125rem] text-ivory/45">Explore</p>
             <ul className="mt-6 space-y-3">
-              {navLinks.map((l) => (
+              {navLinks(nav).map((l) => (
                 <li key={l.id}>
                   <AnchorLink to={l.id} className="link-line text-ivory/80 transition-colors hover:text-ivory">
                     {l.label}
@@ -56,7 +61,7 @@ export function Footer() {
               ))}
               <li>
                 <AnchorLink to="appointment" className="link-line text-gold">
-                  Book a Consultation
+                  {nav.book}
                 </AnchorLink>
               </li>
             </ul>
@@ -94,7 +99,9 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <p>Bridal &amp; Groom Designing &amp; Tailoring · {site.location}</p>
+          <p>
+            {footer.bottomLine} · {site.location}
+          </p>
         </div>
       </div>
 

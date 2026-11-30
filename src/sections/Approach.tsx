@@ -1,4 +1,4 @@
-import { approach, approachStrip } from '../data/content'
+import { useContent } from '../content/context'
 import { AnchorLink } from '../components/ui/AnchorLink'
 import { button } from '../components/ui/Button'
 import { imageSrc } from '../components/ui/ParallaxImage'
@@ -14,17 +14,18 @@ import { cn } from '../lib/cn'
  * Then a centred statement and a slowly drifting strip of photographs.
  */
 export function Approach() {
+  const { site, approach } = useContent()
   return (
     <section id="approach" aria-labelledby="approach-title" className="bg-paper">
-      <SectionBar index="02" label="Our approach" />
+      <SectionBar index="02" label={approach.bar} />
       <h2 id="approach-title" className="sr-only">
-        Our approach
+        {approach.bar}
       </h2>
 
-      {approach.map((row, i) => {
+      {approach.rows.map((row, i) => {
         const photoFirst = i % 2 === 1
         return (
-          <div key={row.label} className="grid md:grid-cols-2">
+          <div key={i} className="grid md:grid-cols-2">
             {/* Text panel */}
             <div
               className={cn('relative flex flex-col px-6 py-10 md:aspect-[8/9] md:px-10 md:py-10', photoFirst && 'md:order-2')}
@@ -62,15 +63,15 @@ export function Approach() {
 
       {/* Statement */}
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-14 text-center md:px-10 md:pt-32 md:pb-16">
-        <p className="font-serif text-[1.4rem]">Azmeedia</p>
+        <p className="font-serif text-[1.4rem]">{site.name}</p>
         <RevealText
           as="p"
           className="display mx-auto mt-8 max-w-4xl text-[clamp(2.3rem,5vw,4.6rem)]"
-          lines={['Wedding clothes made', 'around real couples']}
+          lines={approach.statement}
         />
         <Reveal className="mt-10">
           <AnchorLink to="collections" className={button('dark')}>
-            See the collections
+            {approach.button}
           </AnchorLink>
         </Reveal>
       </div>
@@ -78,7 +79,7 @@ export function Approach() {
       {/* Drifting strip of photographs (pauses on hover; still for reduced motion) */}
       <div className="group overflow-hidden pb-24 md:pb-32" aria-hidden="true">
         <div className="flex w-max gap-3 motion-safe:animate-[drift_60s_linear_infinite] group-hover:[animation-play-state:paused] md:gap-4">
-          {[...approachStrip, ...approachStrip].map((name, i) => (
+          {[...approach.strip, ...approach.strip].map((name, i) => (
             <div key={`${name}-${i}`} className="aspect-[3/4] w-[34vw] shrink-0 overflow-hidden bg-sand sm:w-[22vw] md:w-[13vw]">
               <img src={imageSrc(name)} alt="" loading="lazy" decoding="async" className="tone size-full object-cover" />
             </div>

@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ChevronDown, MessageCircle, Phone } from 'lucide-react'
-import { placeholders, site, telUrl, whatsappUrl } from '../config/site'
-import { enquiryTypes } from '../data/content'
+import { placeholders, telUrl, whatsappUrl } from '../config/site'
+import { useContent } from '../content/context'
 import {
   appointmentMessage,
   emptyAppointment,
@@ -60,6 +60,7 @@ function Field({ label, error, optional, className, children }: FieldProps) {
 type Props = { preselectedType?: string }
 
 export function Appointment({ preselectedType }: Props) {
+  const { site, appointment } = useContent()
   const [values, setValues] = useState<AppointmentValues>(emptyAppointment)
   const [errors, setErrors] = useState<AppointmentErrors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof AppointmentValues, boolean>>>({})
@@ -125,7 +126,7 @@ export function Appointment({ preselectedType }: Props) {
     setStatus('idle')
   }
 
-  const message = appointmentMessage(values)
+  const message = appointmentMessage(values, site.name)
   const showForm = status === 'idle' || status === 'sending'
   const fade = {
     initial: { opacity: 0, y: reduced ? 0 : 16 },
@@ -136,29 +137,29 @@ export function Appointment({ preselectedType }: Props) {
 
   return (
     <section id="appointment" aria-labelledby="appointment-title" className="relative bg-cream">
-      <SectionBar index="09" label="Appointments" />
+      <SectionBar index="09" label={appointment.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-28">
-        <SectionHeading id="appointment-title" lines={[['Book an', 'appointment']]} />
+        <SectionHeading id="appointment-title" lines={appointment.heading} />
       </div>
       <div className="mx-auto grid max-w-[1600px] gap-y-14 px-5 pt-14 pb-24 md:px-10 md:pt-20 md:pb-32 lg:grid-cols-12 lg:gap-x-10">
         <div className="lg:col-span-4">
           <Reveal as="p" className="max-w-sm text-[0.95rem] leading-[1.6] text-stone">
-            Tell us what you need and roughly when. We&rsquo;ll reply to confirm a time for your first consultation.
+            {appointment.text}
           </Reveal>
 
           <Reveal className="mt-12">
             <div className="flex flex-col gap-6">
-              <a href={telUrl() ?? '#contact'} className="group inline-flex items-center gap-5">
+              <a href={telUrl(site.phone) ?? '#contact'} className="group inline-flex items-center gap-5">
                 <span className="flex size-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 ease-lux group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
                   <Phone size={17} strokeWidth={1.25} aria-hidden="true" />
                 </span>
                 <span>
                   <span className="eyebrow block text-stone">Prefer to talk?</span>
-                  <span className="link-line mt-1 inline-block text-[1.1rem]">Call {site.phone ?? placeholders.phone}</span>
+                  <span className="link-line mt-1 inline-block text-[1.1rem]">Call {site.phone || placeholders.phone}</span>
                 </span>
               </a>
               <a
-                href={whatsappUrl(`Hello ${site.name}, I would like to arrange an appointment.`)}
+                href={whatsappUrl(site.whatsapp, `Hello ${site.name}, I would like to arrange an appointment.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-5"
@@ -176,16 +177,17 @@ export function Appointment({ preselectedType }: Props) {
 
           <div className="mt-16 hidden grid-cols-2 gap-4 lg:grid">
             <ParallaxImage
-              name="bridal-lace-sheer"
-              alt="Close view of floral lace on a wedding gown"
+              name={appointment.image1.image}
+              alt={appointment.image1.alt}
               sizes="(min-width: 1024px) 18vw, 0px"
+              position={appointment.image1.position}
               className="aspect-[4/5]"
             />
             <ParallaxImage
-              name="appointment"
-              alt="A black tailored suit and tie displayed on a mannequin"
+              name={appointment.image2.image}
+              alt={appointment.image2.alt}
               sizes="(min-width: 1024px) 18vw, 0px"
-              position="50% 30%"
+              position={appointment.image2.position}
               className="aspect-[4/5]"
             />
           </div>
@@ -268,7 +270,7 @@ export function Appointment({ preselectedType }: Props) {
                         <option value="" disabled>
                           Select
                         </option>
-                        {enquiryTypes.map((t) => (
+                        {appointment.enquiryTypes.map((t) => (
                           <option key={t} value={t}>
                             {t}
                           </option>
@@ -300,11 +302,9 @@ export function Appointment({ preselectedType }: Props) {
                 </Field>
 
                 <div className="mt-2 flex flex-col gap-6 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="max-w-xs text-sm leading-relaxed text-stone">
-                    Submitting sends a request. Your appointment is confirmed only once we reply to you directly.
-                  </p>
+                  <p className="max-w-xs text-sm leading-relaxed text-stone">{appointment.note}</p>
                   <button type="submit" disabled={status === 'sending'} className={button('dark', 'md', 'shrink-0')}>
-                    <span className="relative">{status === 'sending' ? 'Sending…' : 'Request a Consultation'}</span>
+                    <span className="relative">{status === 'sending' ? 'Sending…' : appointment.submit}</span>
                     <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" className="relative" />
                   </button>
                 </div>
@@ -366,11 +366,11 @@ export function Appointment({ preselectedType }: Props) {
                 <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
                   {status !== 'sent' && (
                     <>
-                      <a href={whatsappUrl(message)} target="_blank" rel="noopener noreferrer" className={button('dark')}>
+                      <a href={whatsappUrl(site.whatsapp, message)} target="_blank" rel="noopener noreferrer" className={button('dark')}>
                         <MessageCircle size={15} strokeWidth={1.5} aria-hidden="true" className="relative" />
                         <span className="relative">Send via WhatsApp</span>
                       </a>
-                      <a href={telUrl() ?? '#contact'} className={button('outline')}>
+                      <a href={telUrl(site.phone) ?? '#contact'} className={button('outline')}>
                         <Phone size={15} strokeWidth={1.5} aria-hidden="true" className="relative" />
                         <span className="relative">Call us</span>
                       </a>

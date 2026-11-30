@@ -13,50 +13,83 @@ npm run build     # type-check and build to dist/
 npm run preview   # serve the production build
 ```
 
+## Site editor (CMS)
+
+All the wording, photos, films, reviews, FAQ and contact details are edited at **`/admin`**
+(e.g. `https://your-site.vercel.app/admin`). Sign in, edit, then click **Publish** (or Ctrl + S).
+Visitors see the changes within about a minute. **History** lists the last 30 publishes and can bring
+any of them back, and unpublished edits are kept in the browser if the tab is closed.
+
+Images can be uploaded from the editor. They are resized in the browser (2000 px max, WebP) before
+upload, so phone photos are fine. Click a photo in the editor to choose the part that stays in view when it is cropped.
+
+### Setting it up on Vercel (once)
+
+1. **Storage** — in the Vercel project: *Storage → Create → Blob*, choose **public** access, and connect it
+   to the project. This adds `BLOB_READ_WRITE_TOKEN` automatically.
+2. **Password** — *Settings → Environment Variables*: add `ADMIN_PASSWORD` (a long password).
+   Optionally `ADMIN_USERNAME` (default `admin`) and `SESSION_SECRET` (any long random string).
+3. **Redeploy** so the variables take effect.
+
+Changing `ADMIN_PASSWORD` or `SESSION_SECRET` signs everyone out.
+
+### Locally
+
+Copy `.env.example` to `.env`, set `ADMIN_PASSWORD`, and run `npm run dev`; the editor is at
+`http://localhost:5173/admin`. Without a Blob token, edits and uploads are saved in the `.cms/` folder
+(not committed) and do not affect the live site. To edit the live content from your machine, put
+the project's `BLOB_READ_WRITE_TOKEN` in `.env` too.
+
+### How it works
+
+- `src/content/defaults.ts` — every editable field, with the original wording as defaults. The site
+  merges the published content over these, so a field added later shows its default until edited.
+- `src/admin/schema.ts` — which fields the editor shows and how (add a field there to make it editable).
+- `api/cms.ts` — the backend (one Vercel function): sign-in, saving, history, image uploads.
+  The Vite dev server runs the same file locally.
+- The page waits for the published content before its first render (up to 3.5 s, then it uses the defaults).
+
+Not editable from the admin: the hero film itself and its caption timings (`src/sections/Hero.tsx`),
+the appointment form's field labels and error messages, and section order.
+
 ## Before going live
 
-1. **Contact details** — fill in `src/config/site.ts` (phone, WhatsApp, Instagram). Customers contact the business by call or WhatsApp only; there is deliberately no email. The floating Call button needs the phone number to dial directly.
-   Anything left as `null` is shown as a visible placeholder.
+1. **Contact details** — fill in phone, WhatsApp and Instagram in the admin under *Brand & contact*. Customers contact the business by call or WhatsApp only; there is deliberately no email. The floating Call button needs the phone number to dial directly.
+   Anything left empty is shown as a visible placeholder.
 2. **Appointment form** — there is no booking backend. By default the form validates the
    request and hands it to the visitor to send by WhatsApp (or to call instead). To receive requests
    directly, copy `.env.example` to `.env` and set `VITE_APPOINTMENT_ENDPOINT` to a URL that
    accepts a JSON `POST` (your own API, or a form service).
 3. **Photography** — the images in `public/images` are free Unsplash stock used as placeholders
-   (credits below). Replace them with Azmeedia's own photography, keeping the same file names
-   (`name-800.webp` and `name-1600.webp`).
-4. **Reviews** — the "Kind Words" cards in `src/data/content.ts` are placeholders. Replace them
+   (credits below). Replace them with Azmeedia's own photography by uploading in the admin.
+4. **Reviews** — the review cards (admin → *Reviews*) are placeholders. Replace them
    with real client reviews (with permission); never publish invented ones.
-5. **Copy** — collection names and descriptions and the FAQ answers in `src/data/content.ts`
-   are draft wording to confirm with the client.
+5. **Copy** — collection names and descriptions and the FAQ answers are draft wording to confirm
+   with the client (edit them in the admin).
 
 ## Adding films and video reviews
 
-Films and customer reviews live in `src/data/content.ts` (`films` and `testimonials`). Each video is
+Films and customer reviews are edited in the admin (*Films* and *Reviews*). Each video is
 either a file or a YouTube video:
 
 - **YouTube (recommended for anything long or numerous)** — upload as a normal or *unlisted* video,
-  or as a Short for phone-shaped clips, then set `youtube` to the id from the link
-  (`youtube.com/watch?v=ID` or `youtube.com/shorts/ID`). Keeps the site fast and uses no Vercel bandwidth.
-- **File** — put an MP4 (H.264, ideally under ~10 MB) in `public/videos/`, set
-  `src: '/videos/name.mp4'`, and add a `poster` image (a still frame, e.g. `/videos/name.jpg`).
+  or as a Short for phone-shaped clips, then paste its link into *YouTube link*. Keeps the site fast and uses no Vercel bandwidth.
+- **File** — put an MP4 (H.264, ideally under ~10 MB) in `public/videos/`, enter
+  `/videos/name.mp4` as the *Video file link*, and choose a cover image.
 
-Set `vertical: true` for phone-shaped (9:16) clips, which is how most customer reviews are filmed.
-A video with neither `src` nor `youtube` shows as "Video coming soon".
-
-Reviews can be text or video:
-
-```ts
-{ kind: 'video', name: 'Amaya & Ravi', role: 'Bride & groom', video: { title: 'Amaya & Ravi', youtube: 'ID', vertical: true } },
-{ kind: 'text', quote: 'Their words here.', name: 'Amaya', role: 'Bride' },
-```
+Tick *Phone-shaped video* for 9:16 clips, which is how most customer reviews are filmed.
+A video with neither a file nor a YouTube link shows as "Video coming soon".
 
 ## Structure
 
 ```
 public/video/        hero film: hero-scrub.mp4 (scroll-scrubbed), hero.mp4 (touch playback), poster
 public/images/       photography, two widths per image
-src/config/site.ts   brand and contact details, navigation
-src/data/content.ts  collections (for her / for him), process, lookbook, reviews, FAQ
+admin.html           the site editor page (/admin)
+api/cms.ts           CMS backend (Vercel function)
+src/admin/           the site editor
+src/content/         editable content: defaults, loading, merging
+src/config/site.ts   contact links and navigation order
 src/components/ui/   Reveal, RevealText, ParallaxImage, AnchorLink, SectionHeading, button style
 src/sections/        Hero, Intro, Collections, Process, Lookbook, Testimonials, Faq,
                      Appointment, CtaBand, Footer (contact details live in the footer)

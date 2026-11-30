@@ -4,9 +4,11 @@ import { AnchorLink } from '../components/ui/AnchorLink'
 import { circle } from '../components/ui/Button'
 import { imageSrc } from '../components/ui/ParallaxImage'
 import { RevealText } from '../components/ui/RevealText'
+import { useContent } from '../content/context'
 
 /** Full-bleed photograph band; the image opens out from an inset frame as it scrolls in. */
 export function CtaBand() {
+  const { cta } = useContent()
   const frame = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export function CtaBand() {
     <section aria-labelledby="cta-title" className="bg-paper">
       <div ref={frame} className="relative isolate overflow-hidden bg-night text-ivory">
         <img
-          src={imageSrc('couple-bouquet', 1600)}
+          src={imageSrc(cta.image, 1600)}
           alt=""
           loading="lazy"
           decoding="async"
@@ -38,16 +40,16 @@ export function CtaBand() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-night/85 via-night/45 to-transparent" />
         <div className="mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-end gap-12 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-10 md:py-16">
           <div>
-            <p className="text-[0.8125rem] text-ivory/60">Seen something you like?</p>
+            <p className="text-[0.8125rem] text-ivory/60">{cta.eyebrow}</p>
             <RevealText
               as="h2"
               id="cta-title"
               className="display mt-5 text-[clamp(2.6rem,7vw,6.5rem)]"
-              lines={['Yours starts with', 'a consultation']}
+              lines={cta.heading}
             />
           </div>
           <AnchorLink to="appointment" className={circle(true)}>
-            Book now
+            {cta.button}
           </AnchorLink>
         </div>
       </div>

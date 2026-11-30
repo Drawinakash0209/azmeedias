@@ -1,14 +1,29 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { X } from 'lucide-react'
-import type { Video } from '../data/content'
+import type { Video } from '../content/defaults'
 import { lockScroll } from '../lib/scroll'
 
 /** True when a video has something to play (a file or a YouTube id). */
-export const isPlayable = (v?: Video | null) => !!(v && (v.src || v.youtube))
+export const isPlayable = (v?: Video | null) => !!(v && (v.src || youtubeId(v)))
+
+/**
+ * The YouTube id, whether the admin pasted the id itself or a full link
+ * (youtube.com/watch?v=ID, youtu.be/ID, youtube.com/shorts/ID).
+ */
+export function youtubeId(v: Video) {
+  const raw = v.youtube?.trim()
+  if (!raw) return undefined
+  const m = raw.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{6,})/)
+  const id = m ? m[1] : raw
+  return /^[\w-]{6,}$/.test(id) ? id : undefined
+}
 
 /** Poster image: the one given, else YouTube's own thumbnail. */
-export const posterOf = (v: Video) => v.poster ?? (v.youtube ? `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg` : undefined)
+export const posterOf = (v: Video) => {
+  const yt = youtubeId(v)
+  return v.poster || (yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : undefined)
+}
 
 type Props = { video: Video | null; onClose: () => void }
 
@@ -63,10 +78,10 @@ export function VideoLightbox({ video, onClose }: Props) {
             transition={{ duration: reduced ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
           >
-            {video.youtube ? (
+            {youtubeId(video) ? (
               <iframe
                 className="size-full bg-black"
-                src={`https://www.youtube-nocookie.com/embed/${video.youtube}?autoplay=1&rel=0&playsinline=1`}
+                src={`https://www.youtube-nocookie.com/embed/${youtubeId(video)}?autoplay=1&rel=0&playsinline=1`}
                 title={video.title}
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 allowFullScreen

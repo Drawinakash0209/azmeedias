@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { gsap, prefersReducedMotion } from '../../lib/gsap'
 import { cn } from '../../lib/cn'
+import { imageSrc, imageSrcSet } from '../../lib/images'
 
 type Props = {
-  /** Base file name inside /public/images, without size suffix or extension. */
+  /** Built-in photograph (base file name in /public/images) or the URL of an uploaded image. */
   name: string
   alt: string
   /** `sizes` attribute so the browser picks the 800w or 1600w file. */
@@ -15,8 +16,7 @@ type Props = {
   unveil?: boolean
 }
 
-export const imageSrc = (name: string, width: 800 | 1600 = 800) => `/images/${name}-${width}.webp`
-export const imageSrcSet = (name: string) => `${imageSrc(name, 800)} 800w, ${imageSrc(name, 1600)} 1600w`
+export { imageSrc, imageSrcSet } from '../../lib/images'
 
 /** Lazy-loaded responsive photograph with a subtle scroll parallax. */
 export function ParallaxImage({ name, alt, sizes, className, imgClassName, position = '50% 50%', unveil = true }: Props) {

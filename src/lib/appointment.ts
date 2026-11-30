@@ -1,5 +1,3 @@
-import { site } from '../config/site'
-
 export type AppointmentValues = {
   name: string
   phone: string
@@ -51,9 +49,9 @@ export function formatDate(iso: string) {
 }
 
 /** Plain-text request used for the WhatsApp hand-off. */
-export function appointmentMessage(v: AppointmentValues) {
+export function appointmentMessage(v: AppointmentValues, businessName: string) {
   return [
-    `Appointment request for ${site.name}`,
+    `Appointment request for ${businessName}`,
     '',
     `Name: ${v.name.trim()}`,
     `Phone: ${v.phone.trim()}`,

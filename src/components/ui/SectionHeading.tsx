@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { site } from '../../config/site'
+import { useContent } from '../../content/context'
 import { Reveal } from './Reveal'
 import { RevealText } from './RevealText'
 import { cn } from '../../lib/cn'
@@ -9,6 +9,7 @@ export type HeadingLine = string | readonly [string, string]
 
 /** Full-width dark strip that opens a section: brand · section name · (number). */
 export function SectionBar({ index, label, light = false }: { index: string; label: string; light?: boolean }) {
+  const { site } = useContent()
   return (
     <div className={cn(light ? 'bg-ivory text-ink' : 'bg-ink text-ivory')}>
       <div className="mx-auto grid h-12 max-w-[1600px] grid-cols-3 items-center px-5 text-[0.8125rem] md:h-14 md:px-10">

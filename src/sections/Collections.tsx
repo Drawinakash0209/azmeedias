@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
-import { collections } from '../data/content'
+import { useContent } from '../content/context'
 import { AnchorLink } from '../components/ui/AnchorLink'
 import { circle } from '../components/ui/Button'
 import { imageSrc, imageSrcSet } from '../components/ui/ParallaxImage'
@@ -9,17 +9,19 @@ import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
 
-type Side = keyof typeof collections
-const tabs: Array<{ id: Side; label: string }> = [
-  { id: 'her', label: 'Bride' },
-  { id: 'him', label: 'Groom' },
-]
+type Side = 'her' | 'him'
 const ease = [0.22, 1, 0.36, 1] as const
 
 type Props = { onExplore: (enquiry: string) => void }
 
 export function Collections({ onExplore }: Props) {
+  const { collections } = useContent()
   const [side, setSide] = useState<Side>('her')
+  const tabs: Array<{ id: Side; label: string }> = [
+    { id: 'her', label: collections.herTab },
+    { id: 'him', label: collections.himTab },
+  ]
+  const couples = collections.couples
   const reduced = useReducedMotion()
 
   const switcher = (
@@ -49,12 +51,12 @@ export function Collections({ onExplore }: Props) {
 
   return (
     <section id="collections" aria-labelledby="collections-title" className="bg-cream">
-      <SectionBar index="03" label="Collections" />
+      <SectionBar index="03" label={collections.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading
           id="collections-title"
-          lines={['Collections for the', ['bride', 'and the groom']]}
-          text="This is what we make. Choose bride or groom to see the pieces."
+          lines={collections.heading}
+          text={collections.text}
           aside={switcher}
         />
 
@@ -70,8 +72,8 @@ export function Collections({ onExplore }: Props) {
             >
               {collections[side].map((c, i) => (
                 <motion.li
-                  key={c.name}
-                  className={cn('py-6 md:px-6', i > 0 && 'border-t border-ink/15 md:border-t-0 md:border-l', i === 0 && 'md:pl-0', i === 2 && 'md:pr-0')}
+                  key={i}
+                  className={cn('py-6 md:px-6', i > 0 && 'border-t border-ink/15 md:border-t-0 md:border-l', i % 3 === 0 && 'md:pl-0', i % 3 === 2 && 'md:pr-0', i >= 3 && 'md:border-t')}
                   variants={{
                     hidden: { opacity: 0, y: reduced ? 0 : 36 },
                     show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
@@ -115,8 +117,8 @@ export function Collections({ onExplore }: Props) {
         <Reveal className="mt-16 md:mt-24">
           <div className="relative overflow-hidden bg-ink text-ivory">
             <img
-              src={imageSrc('couple-lehenga', 1600)}
-              alt="A groom in a white sherwani embracing a bride in red and cream"
+              src={imageSrc(couples.image, 1600)}
+              alt={couples.alt}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 size-full object-cover object-[50%_28%] opacity-75 md:left-auto md:w-[58%]"
@@ -124,19 +126,18 @@ export function Collections({ onExplore }: Props) {
             <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/0 md:via-ink/60" />
             <div className="relative flex min-h-[460px] flex-col justify-between gap-12 px-6 py-10 md:min-h-[520px] md:flex-row md:items-end md:px-12 md:py-12">
               <div className="max-w-lg">
-                <p className="text-[0.8125rem] text-ivory/60">For couples</p>
+                <p className="text-[0.8125rem] text-ivory/60">{couples.eyebrow}</p>
                 <h3 className="display mt-4 text-[clamp(2.2rem,4.4vw,4rem)]">
-                  Both outfits,
-                  <br />
-                  planned together
+                  {couples.heading.map((line, i) => (
+                    <span key={i} className="block">
+                      {line}
+                    </span>
+                  ))}
                 </h3>
-                <p className="mt-6 max-w-sm text-[0.95rem] leading-[1.6] text-ivory/70">
-                  We design the bride&rsquo;s and groom&rsquo;s outfits at the same time, so the colours, fabrics and
-                  details match.
-                </p>
+                <p className="mt-6 max-w-sm text-[0.95rem] leading-[1.6] text-ivory/70">{couples.text}</p>
               </div>
               <AnchorLink to="appointment" onClick={() => onExplore('Bride & groom together')} className={circle(true)}>
-                Book now
+                {couples.button}
               </AnchorLink>
             </div>
           </div>

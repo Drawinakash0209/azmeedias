@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { MessageCircle, Phone } from 'lucide-react'
-import { site, telUrl, whatsappUrl } from '../config/site'
+import { telUrl, whatsappUrl } from '../config/site'
+import { useContent } from '../content/context'
 
 /**
  * Floating Call and WhatsApp buttons, bottom-right. They appear once the visitor starts scrolling.
- * Until a phone number is set in src/config/site.ts, "Call" scrolls to the contact details instead.
+ * Until a phone number is set in the admin, "Call" scrolls to the contact details instead.
  */
 export function QuickContact() {
+  const { site } = useContent()
   const [shown, setShown] = useState(false)
   const reduced = useReducedMotion()
 
@@ -21,14 +23,14 @@ export function QuickContact() {
   const actions = [
     {
       label: 'WhatsApp us',
-      href: whatsappUrl(`Hello ${site.name}, I would like to ask about an appointment.`),
+      href: whatsappUrl(site.whatsapp, `Hello ${site.name}, I would like to ask about an appointment.`),
       external: true,
       icon: MessageCircle,
       className: 'bg-paper text-ink border border-ink/15 hover:bg-ink hover:text-paper',
     },
     {
       label: site.phone ? `Call ${site.phone}` : 'Call us',
-      href: telUrl() ?? '#contact',
+      href: telUrl(site.phone) ?? '#contact',
       external: false,
       icon: Phone,
       className: 'bg-ink text-paper ring-1 ring-ivory/25 hover:bg-gold-deep',

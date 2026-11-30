@@ -7,9 +7,19 @@ import '@fontsource/inter-tight/latin-500.css'
 import '@fontsource/bodoni-moda/latin-400.css'
 import './index.css'
 import App from './App'
+import { ContentProvider, loadContent } from './content/context'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// The page waits for the published content before its first render, so the scroll animations are
+// set up once, on the final text and images.
+loadContent().then((content) => {
+  document.title = content.site.seoTitle
+  document.querySelector('meta[name="description"]')?.setAttribute('content', content.site.seoDescription)
+
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <ContentProvider value={content}>
+        <App />
+      </ContentProvider>
+    </StrictMode>,
+  )
+})

@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+
+/* Same palette and type as the public site, without its scroll and motion styles. */
+@theme {
+  --color-paper: #fbf8f3;
+  --color-cream: #f3ede3;
+  --color-sand: #e8dfd1;
+  --color-stone: #6b6358;
+  --color-ink: #17140f;
+  --color-night: #100e0b;
+  --color-gold: #b8955e;
+  --color-gold-deep: #8a6936;
+  --color-ivory: #f4efe6;
+
+  --font-serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --font-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-deep);
+    outline-offset: 2px;
+  }
+}

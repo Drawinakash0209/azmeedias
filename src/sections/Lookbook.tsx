@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { lookbook } from '../data/content'
+import { useContent } from '../content/context'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
 import { imageSrc, imageSrcSet } from '../components/ui/ParallaxImage'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
@@ -16,6 +16,7 @@ const LIFT = 0.05
  * Touch and small screens: a swipeable row with the same curve.
  */
 export function Lookbook() {
+  const { lookbook } = useContent()
   const section = useRef<HTMLElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
@@ -70,7 +71,7 @@ export function Lookbook() {
 
   return (
     <>
-      <SectionBar index="04" label="Lookbook" />
+      <SectionBar index="04" label={lookbook.bar} />
       <section
         ref={section}
         id="lookbook"
@@ -80,11 +81,11 @@ export function Lookbook() {
         <div className="mx-auto w-full max-w-[1600px] px-5 pt-16 md:px-10 md:pt-20 lg:pt-24">
           <SectionHeading
             id="lookbook-title"
-            lines={['Lookbook']}
+            lines={lookbook.heading}
             text={
               <>
-                <span className="lg:hidden">A closer look at the styles above. Swipe to see more.</span>
-                <span className="hidden lg:inline">A closer look at the styles above. Keep scrolling to see more.</span>
+                {lookbook.text} <span className="lg:hidden">Swipe to see more.</span>
+                <span className="hidden lg:inline">Keep scrolling to see more.</span>
               </>
             }
           />
@@ -97,9 +98,9 @@ export function Lookbook() {
           aria-label="Lookbook images"
         >
           <div ref={track} className="flex w-max items-center gap-3 px-[19vw] md:gap-5 lg:px-[6vw] lg:will-change-transform">
-            {lookbook.map((p) => (
+            {lookbook.items.map((p, i) => (
               <figure
-                key={p.image}
+                key={i}
                 data-plate
                 className="w-[62vw] shrink-0 snap-center will-change-transform sm:w-[36vw] lg:w-[19.5vw]"
               >

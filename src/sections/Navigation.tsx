@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { navLinks, site } from '../config/site'
+import { navLinks } from '../config/site'
+import { useContent } from '../content/context'
 import { AnchorLink } from '../components/ui/AnchorLink'
 import { button } from '../components/ui/Button'
 import { lockScroll } from '../lib/scroll'
@@ -29,6 +30,8 @@ function usePastHero() {
 }
 
 export function Navigation() {
+  const { site, nav } = useContent()
+  const links = navLinks(nav)
   const past = usePastHero()
   const [open, setOpen] = useState(false)
   const reduced = useReducedMotion()
@@ -70,7 +73,7 @@ export function Navigation() {
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-9">
-            {navLinks.map((l) => (
+            {links.map((l) => (
               <li key={l.id}>
                 <AnchorLink to={l.id} className="link-line text-[0.875rem] opacity-80 transition-opacity hover:opacity-100">
                   {l.label}
@@ -84,7 +87,7 @@ export function Navigation() {
           {/* Display is set on a wrapper: the button style's own inline-flex would override `hidden`. */}
           <div className="hidden sm:block">
             <AnchorLink to="appointment" className={button(light ? 'dark' : 'light', 'sm')}>
-              Book a Consultation
+              {nav.book}
             </AnchorLink>
           </div>
 
@@ -129,7 +132,7 @@ export function Navigation() {
           >
             <nav aria-label="Mobile" className="flex-1">
               <ul className="flex flex-col">
-                {[{ label: 'Home', id: 'home' }, ...navLinks].map((l, i) => (
+                {[{ label: 'Home', id: 'home' }, ...links].map((l, i) => (
                   <li key={l.id} className="overflow-hidden border-b border-ivory/10">
                     <motion.div
                       initial={reduced ? false : { y: '110%' }}
@@ -159,7 +162,7 @@ export function Navigation() {
               className="space-y-6"
             >
               <AnchorLink to="appointment" onClick={() => setOpen(false)} className={button('light', 'md', 'w-full')}>
-                Book a Consultation
+                {nav.book}
               </AnchorLink>
               <p className="text-center text-[0.95rem] text-ivory/60">{site.tagline}</p>
             </motion.div>

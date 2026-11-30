@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { Plus } from 'lucide-react'
-import { faqs } from '../data/content'
+import { useContent } from '../content/context'
 import { whatsappUrl } from '../config/site'
 import { circle } from '../components/ui/Button'
 import { Reveal } from '../components/ui/Reveal'
@@ -9,37 +9,36 @@ import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
 
 export function Faq() {
+  const { site, faq } = useContent()
   const [open, setOpen] = useState<number | null>(0)
   const reduced = useReducedMotion()
   const base = useId()
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-paper">
-      <SectionBar index="08" label="Questions" />
+      <SectionBar index="08" label={faq.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
-        <SectionHeading id="faq-title" lines={['Questions before', 'your first visit']} />
+        <SectionHeading id="faq-title" lines={faq.heading} />
 
         <div className="mt-14 grid gap-12 md:mt-20 lg:grid-cols-12 lg:gap-10">
           <Reveal className="flex flex-col justify-between gap-10 lg:col-span-4">
-            <p className="max-w-xs text-[0.95rem] leading-[1.6] text-stone">
-              If your question isn&rsquo;t here, message us and we&rsquo;ll get back to you.
-            </p>
+            <p className="max-w-xs text-[0.95rem] leading-[1.6] text-stone">{faq.text}</p>
             <a
-              href={whatsappUrl('Hello, I have a question about bridal / groom wear.')}
+              href={whatsappUrl(site.whatsapp, faq.whatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
               className={circle()}
             >
-              Ask us
+              {faq.button}
             </a>
           </Reveal>
 
           <Reveal as="ul" className="border-t border-ink/15 lg:col-span-8">
-            {faqs.map((f, i) => {
+            {faq.items.map((f, i) => {
               const isOpen = open === i
               const id = `${base}-${i}`
               return (
-                <li key={f.q} className="border-b border-ink/15">
+                <li key={i} className="border-b border-ink/15">
                   <h3>
                     <button
                       type="button"

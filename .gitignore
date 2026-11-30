@@ -8,3 +8,6 @@ dist
 tsconfig.tsbuildinfo
 RoyaleBlackstone.otf
 /video/hero-source-*.mp4
+
+# CMS content and uploads saved while testing locally
+/.cms

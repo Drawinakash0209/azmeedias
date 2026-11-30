@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { films, type Video } from '../data/content'
+import type { Video } from '../content/defaults'
+import { useContent } from '../content/context'
 import { VideoCard } from '../components/VideoCard'
 import { VideoLightbox } from '../components/VideoLightbox'
 import { Reveal } from '../components/ui/Reveal'
@@ -8,14 +9,15 @@ import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 /** Marketing films: one large, the rest beside it. */
 export function Films() {
   const [playing, setPlaying] = useState<Video | null>(null)
-  const [featured, ...rest] = films
+  const { films } = useContent()
+  const [featured, ...rest] = films.items
   if (!featured) return null
 
   return (
     <section id="films" aria-labelledby="films-title" className="bg-paper">
-      <SectionBar index="05" label="Films" />
+      <SectionBar index="05" label={films.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
-        <SectionHeading id="films-title" lines={['Films']} text="The same work in motion, in short films from our studio and our weddings." />
+        <SectionHeading id="films-title" lines={films.heading} text={films.text} />
 
         <div className="mt-14 grid gap-6 md:mt-20 md:grid-cols-12">
           <Reveal className="md:col-span-8">

@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react'
-import type { Video } from '../data/content'
+import type { Video } from '../content/defaults'
 import { isPlayable, posterOf } from './VideoLightbox'
 import { cn } from '../lib/cn'
 
