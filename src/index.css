@@ -2,15 +2,21 @@
 
 @theme {
   /* Light theme. Dark tones are kept for the hero film, the call-to-action band and the footer. */
-  --color-paper: #fbf8f3;
-  --color-cream: #f3ede3;
-  --color-sand: #e8dfd1;
+  --color-paper: #ffffff;
+  --color-cream: #faf9f7; /* barely-off white, to tell neighbouring sections apart */
+  --color-sand: #f0eeeb; /* image placeholders */
   --color-stone: #6b6358;
   --color-ink: #17140f;
   --color-night: #100e0b;
-  --color-gold: #b8955e;
+  --color-gold: #c5a059; /* champagne gold: ornaments, highlights */
   --color-gold-deep: #8a6936;
-  --color-ivory: #f4efe6;
+  --color-ivory: #f7efe2;
+
+  /* Wedding accents. Overridden at runtime by the admin's Colours section (src/content/theme.ts). */
+  --color-maroon: #7a1a2e; /* section bars, buttons */
+  --color-maroon-deep: #3f0c18; /* footer and dark panels */
+  --color-tea: #1d4a3a; /* tea-country green: films */
+  --color-blush: #f4ddd3; /* blush: reviews */
 
   /* Wordmark only */
   --font-serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
@@ -157,6 +163,62 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+  /*
+   * A string of jasmine: flower, bud, flower… on a fine thread, as worn in a bride's hair.
+   * Takes the text colour, so `text-gold garland-border` draws it in gold.
+   */
+  .garland-border {
+    height: 14px;
+    background-color: currentColor;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 6.6h28v.8H0z'/%3E%3Ccircle cx='7' cy='4' r='2.1'/%3E%3Ccircle cx='9.85' cy='6.07' r='2.1'/%3E%3Ccircle cx='8.76' cy='9.43' r='2.1'/%3E%3Ccircle cx='5.24' cy='9.43' r='2.1'/%3E%3Ccircle cx='4.15' cy='6.07' r='2.1'/%3E%3Cellipse cx='21' cy='7' rx='2.8' ry='1.7'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 6.6h28v.8H0z'/%3E%3Ccircle cx='7' cy='4' r='2.1'/%3E%3Ccircle cx='9.85' cy='6.07' r='2.1'/%3E%3Ccircle cx='8.76' cy='9.43' r='2.1'/%3E%3Ccircle cx='5.24' cy='9.43' r='2.1'/%3E%3Ccircle cx='4.15' cy='6.07' r='2.1'/%3E%3Cellipse cx='21' cy='7' rx='2.8' ry='1.7'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: repeat-x;
+    mask-repeat: repeat-x;
+    -webkit-mask-size: 28px 14px;
+    mask-size: 28px 14px;
+    -webkit-mask-position: 0 center;
+    mask-position: 0 center;
+    /* Drifts slowly sideways; stilled for reduced motion (see base layer). */
+    animation: garland-drift 3.2s linear infinite;
+  }
+  .garland-border-reverse {
+    animation-direction: reverse;
+  }
+  @keyframes garland-drift {
+    to {
+      -webkit-mask-position: 28px center;
+      mask-position: 28px center;
+    }
+  }
+
+  /*
+   * Line ornaments that draw themselves when scrolled into view (see Ornament.tsx).
+   * Every path has pathLength="1", so a dash of 1 is the whole stroke.
+   */
+  .draw path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.4s var(--ease-lux);
+  }
+  .draw .draw-fill {
+    opacity: 0;
+    transition: opacity 1.2s ease 1.4s;
+  }
+  .draw-rule {
+    transform: scaleX(0);
+    transition: transform 1.8s var(--ease-lux) 0.2s;
+  }
+  [data-drawn] .draw path,
+  [data-drawn].draw path {
+    stroke-dashoffset: 0;
+  }
+  [data-drawn] .draw .draw-fill,
+  [data-drawn].draw .draw-fill {
+    opacity: 1;
+  }
+  [data-drawn] .draw-rule {
+    transform: none;
   }
   /* Film grain */
   .grain {

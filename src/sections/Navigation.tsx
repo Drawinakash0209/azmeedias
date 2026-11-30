@@ -124,7 +124,7 @@ export function Navigation() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-40 flex h-dvh flex-col bg-night px-5 pt-28 pb-10 text-ivory lg:hidden"
+            className="fixed inset-0 z-40 flex h-dvh flex-col bg-maroon-deep px-5 pt-28 pb-10 text-ivory lg:hidden"
             initial={reduced ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)' }}
             animate={reduced ? { opacity: 1 } : { clipPath: 'inset(0% 0% 0% 0%)' }}
             exit={reduced ? { opacity: 0 } : { clipPath: 'inset(0% 0% 100% 0%)' }}
@@ -144,7 +144,7 @@ export function Navigation() {
                         onClick={() => setOpen(false)}
                         className="display flex items-baseline gap-5 py-4 text-[2.2rem]"
                       >
-                        <span className="text-[0.8125rem] tracking-normal text-ivory/50 tabular-nums" aria-hidden="true">
+                        <span className="text-[0.8125rem] tracking-normal text-gold tabular-nums" aria-hidden="true">
                           (0{i + 1})
                         </span>
                         {l.label}
@@ -165,6 +165,7 @@ export function Navigation() {
                 {nav.book}
               </AnchorLink>
               <p className="text-center text-[0.95rem] text-ivory/60">{site.tagline}</p>
+              {site.greeting && <p className="text-center text-[0.95rem] text-gold">{site.greeting}</p>}
             </motion.div>
           </motion.div>
         )}

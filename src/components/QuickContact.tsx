@@ -26,14 +26,14 @@ export function QuickContact() {
       href: whatsappUrl(site.whatsapp, `Hello ${site.name}, I would like to ask about an appointment.`),
       external: true,
       icon: MessageCircle,
-      className: 'bg-paper text-ink border border-ink/15 hover:bg-ink hover:text-paper',
+      className: 'bg-paper text-maroon border border-maroon/20 hover:bg-gold hover:text-ink',
     },
     {
       label: site.phone ? `Call ${site.phone}` : 'Call us',
       href: telUrl(site.phone) ?? '#contact',
       external: false,
       icon: Phone,
-      className: 'bg-ink text-paper ring-1 ring-ivory/25 hover:bg-gold-deep',
+      className: 'bg-maroon text-ivory ring-1 ring-ivory/25 hover:bg-maroon-deep',
     },
   ]
 

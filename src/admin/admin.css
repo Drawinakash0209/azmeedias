@@ -2,9 +2,9 @@
 
 /* Same palette and type as the public site, without its scroll and motion styles. */
 @theme {
-  --color-paper: #fbf8f3;
-  --color-cream: #f3ede3;
-  --color-sand: #e8dfd1;
+  --color-paper: #ffffff;
+  --color-cream: #f6f5f3;
+  --color-sand: #f0eeeb;
   --color-stone: #6b6358;
   --color-ink: #17140f;
   --color-night: #100e0b;
