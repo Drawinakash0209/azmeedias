@@ -38,9 +38,10 @@ export function Testimonials() {
 
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="bg-cream">
-      <SectionBar index="06" label="Reviews" />
+      <SectionBar index="07" label="Reviews" />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
-        <SectionHeading id="reviews-title" lines={['What our clients say']} aside={<div className="hidden sm:block">{arrows}</div>} />
+        <SectionHeading id="reviews-title" lines={['What our clients say']}
+          text="From brides and grooms we have dressed." aside={<div className="hidden sm:block">{arrows}</div>} />
 
         <Reveal>
           <ul ref={track} className="no-scrollbar mt-14 flex snap-x snap-mandatory overflow-x-auto border-y border-ink/15 md:mt-20" aria-label="Client reviews">

@@ -100,7 +100,7 @@ export function Footer() {
 
       {/* Oversized wordmark, cut off by the bottom edge */}
       <div aria-hidden="true" className="overflow-hidden">
-        <p className="-mb-[0.22em] text-center font-serif text-[15.2vw] leading-[0.9] tracking-[-0.02em] whitespace-nowrap text-ivory/90">
+        <p className="-mb-[0.22em] text-center font-serif text-[19vw] leading-[0.9] tracking-[-0.03em] whitespace-nowrap text-ivory/90">
           {site.name}
         </p>
       </div>

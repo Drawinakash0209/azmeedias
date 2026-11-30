@@ -62,7 +62,7 @@ export function Navigation() {
           className="relative z-50 flex flex-col leading-none"
           aria-label={`${site.name}, home`}
         >
-          <span className="font-serif text-[1.2rem] tracking-[0.18em] md:text-[1.35rem]">{site.name}</span>
+          <span className="font-serif text-[1.5rem] leading-none tracking-[0.005em] md:text-[1.7rem]">{site.name}</span>
           <span className={cn('mt-1.5 text-[0.7rem] tracking-[0.02em]', light ? 'text-stone' : 'text-ivory/60')}>
             {site.descriptor}
           </span>

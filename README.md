@@ -1,6 +1,6 @@
-# AZMEEDIA'S — Bespoke Tailoring
+# Azmeedia: Bespoke Bridal & Groom Tailoring
 
-Single-page website for AZMEEDIA'S (bridal & groom designing and tailoring), built with React, TypeScript, Vite and Tailwind CSS.
+Single-page website for Azmeedia (bridal & groom designing and tailoring), built with React, TypeScript, Vite and Tailwind CSS.
 Motion is handled by GSAP + ScrollTrigger (scroll animation), Lenis (smooth scrolling) and
 Motion (menu and form transitions).
 
@@ -22,7 +22,7 @@ npm run preview   # serve the production build
    directly, copy `.env.example` to `.env` and set `VITE_APPOINTMENT_ENDPOINT` to a URL that
    accepts a JSON `POST` (your own API, or a form service).
 3. **Photography** — the images in `public/images` are free Unsplash stock used as placeholders
-   (credits below). Replace them with AZMEEDIA'S own photography, keeping the same file names
+   (credits below). Replace them with Azmeedia's own photography, keeping the same file names
    (`name-800.webp` and `name-1600.webp`).
 4. **Reviews** — the "Kind Words" cards in `src/data/content.ts` are placeholders. Replace them
    with real client reviews (with permission); never publish invented ones.
@@ -62,20 +62,20 @@ src/sections/        Hero, Intro, Collections, Process, Lookbook, Testimonials, 
                      Appointment, CtaBand, Footer (contact details live in the footer)
 src/lib/             GSAP setup, scroll helpers, form validation
 video/               original hero film (source file, not served)
-scripts/             encode-hero-scrub.sh rebuilds hero-scrub.mp4 from the source film
+scripts/             encode-hero-scrub.sh rebuilds all three hero files from the source film (needs ffmpeg)
 ```
 
 ## Hero film
 
-On desktop the hero is pinned for 1.5 screen heights and the scroll drives the film frame by
-frame, in both directions (`src/sections/Hero.tsx`). The footage is 5 seconds (120 frames), and
-the captions are timed to its three shots: emergence, details, then the walk and final reveal.
+On desktop the hero is pinned for 3 screen heights and the scroll drives the film frame by
+frame, in both directions (`src/sections/Hero.tsx`). The footage is 10 seconds (240 frames), and
+the captions are timed to its shots: the gown and suit, the bride, the groom, the workroom, then the couple and the final reveal.
 
 - **`public/video/hero-scrub.mp4`** has every frame encoded as a keyframe, so any frame can be
   shown instantly. A normal web encode stutters when scrubbed backwards. If you replace the film,
   rebuild it with `scripts/encode-hero-scrub.sh path/to/film.mp4` and adjust the caption timings
   at the top of `Hero.tsx` to the new cuts.
-- **Touch devices** play `hero.mp4` once and stop on the walk, without pinning. Scroll-driven
+- **Touch devices** play `hero.mp4` once and rest on its last frame (the couple), without pinning. Scroll-driven
   seeking is unreliable on mobile browsers.
 - **Reduced motion or data saver** shows the poster frame only.
 

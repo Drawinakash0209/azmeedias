@@ -15,7 +15,7 @@ export function Faq() {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-paper">
-      <SectionBar index="07" label="Questions" />
+      <SectionBar index="08" label="Questions" />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading id="faq-title" lines={['Questions before', 'your first visit']} />
 

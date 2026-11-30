@@ -83,8 +83,8 @@ export function Lookbook() {
             lines={['Lookbook']}
             text={
               <>
-                <span className="lg:hidden">Swipe to see more</span>
-                <span className="hidden lg:inline">Keep scrolling to see more</span>
+                <span className="lg:hidden">A closer look at the styles above. Swipe to see more.</span>
+                <span className="hidden lg:inline">A closer look at the styles above. Keep scrolling to see more.</span>
               </>
             }
           />

@@ -38,12 +38,12 @@ export function CtaBand() {
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-r from-night/85 via-night/45 to-transparent" />
         <div className="mx-auto flex min-h-[80svh] max-w-[1600px] flex-col justify-end gap-12 px-5 py-14 md:flex-row md:items-end md:justify-between md:px-10 md:py-16">
           <div>
-            <p className="text-[0.8125rem] text-ivory/60">Planning a wedding?</p>
+            <p className="text-[0.8125rem] text-ivory/60">Seen something you like?</p>
             <RevealText
               as="h2"
               id="cta-title"
               className="display mt-5 text-[clamp(2.6rem,7vw,6.5rem)]"
-              lines={['Start with a', 'consultation']}
+              lines={['Yours starts with', 'a consultation']}
             />
           </div>
           <AnchorLink to="appointment" className={circle(true)}>

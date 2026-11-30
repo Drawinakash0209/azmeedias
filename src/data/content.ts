@@ -75,6 +75,54 @@ export const collections: Record<'her' | 'him', Collection[]> = {
   ],
 }
 
+/** "Our approach" checkerboard rows. `tone` is the panel colour. */
+export const approach = [
+  {
+    label: 'Our vision',
+    text: 'A wedding outfit should feel as if it was always yours. We design every piece around the person wearing it, not around a size chart.',
+    inset: 'detail-rings',
+    insetAlt: 'Hands with henna and rings resting on an embroidered outfit',
+    image: 'bridal-couture',
+    alt: 'A bride in an ornate blue and gold outfit with jewellery',
+    position: '50% 25%',
+    tone: '#d6cdbf',
+  },
+  {
+    label: 'The craft',
+    text: 'Fabric, lace and embroidery are chosen for each piece. Nothing is taken off a rack and altered.',
+    inset: 'bridal-lace-sheer',
+    insetAlt: 'Close view of floral lace on a wedding gown',
+    image: 'couple-lehenga',
+    alt: 'A groom in a white sherwani embracing a bride in red and cream',
+    position: '50% 30%',
+    tone: '#cfcbc3',
+  },
+  {
+    label: 'The experience',
+    text: 'Everything is one to one and by appointment. The bride and the groom can be planned together, so the two outfits look right side by side.',
+    inset: 'craft-consultation',
+    insetAlt: 'Tailored jackets displayed on mannequins in an atelier',
+    image: 'bridal-redgold',
+    alt: 'A bride in pink and red with gold jewellery and a veil',
+    position: '50% 30%',
+    tone: '#d3c8b6',
+  },
+] as const
+
+/** Photographs in the drifting strip under the approach statement */
+export const approachStrip = [
+  'bridal-veil',
+  'couple-hands',
+  'bridal-lace-mirror',
+  'collection-wedding',
+  'bridal-sheer-fabric',
+  'bridal-party',
+  'philosophy-portrait',
+  'bridal-window',
+  'couple-bouquet',
+  'bridal-sari',
+] as const
+
 export const processSteps = [
   {
     number: '01',

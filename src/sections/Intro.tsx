@@ -8,7 +8,7 @@ import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 
 const statement =
-  "AZMEEDIA'S designs and tailors wedding clothes for brides and grooms in Sri Lanka. Every piece is made to order and fitted to you over several appointments."
+  "Azmeedia designs and tailors wedding clothes for brides and grooms in Sri Lanka. Every piece is made to order and fitted to you over several appointments."
 
 /** Words darken one by one as the statement scrolls through the viewport. */
 function Statement() {
@@ -64,10 +64,10 @@ export function Intro() {
           <div className="flex flex-col justify-between gap-12 py-10 md:col-span-6 md:pr-10">
             <SectionHeading id="about-title" size="md" lines={[['Bridal', 'and groom'], 'wear made to measure']} />
             <Reveal>
-              <AnchorLink to="process" className={circle()}>
-                How it
+              <AnchorLink to="approach" className={circle()}>
+                Our
                 <br />
-                works
+                approach
               </AnchorLink>
             </Reveal>
           </div>

@@ -12,7 +12,7 @@ export function SectionBar({ index, label, light = false }: { index: string; lab
   return (
     <div className={cn(light ? 'bg-ivory text-ink' : 'bg-ink text-ivory')}>
       <div className="mx-auto grid h-12 max-w-[1600px] grid-cols-3 items-center px-5 text-[0.8125rem] md:h-14 md:px-10">
-        <span className="font-serif tracking-[0.18em]">{site.name}</span>
+        <span className="font-serif text-[1rem] tracking-[0.005em]">{site.name}</span>
         <span className="text-center">{label}</span>
         <span className="text-right tabular-nums">({index})</span>
       </div>

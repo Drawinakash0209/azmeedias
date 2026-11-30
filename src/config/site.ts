@@ -6,7 +6,7 @@
  * clearly-marked placeholder. Fill these in before going live.
  */
 export const site = {
-  name: "AZMEEDIA'S",
+  name: "Azmeedia",
   /** Short line under the wordmark */
   descriptor: 'Bridal & Groom Couture',
   tagline: 'Elegance, Tailored to You.',
@@ -28,9 +28,9 @@ export const placeholders = {
 
 export const navLinks = [
   { label: 'Collections', id: 'collections' },
-  { label: 'The Process', id: 'process' },
   { label: 'Lookbook', id: 'lookbook' },
   { label: 'Films', id: 'films' },
+  { label: 'How it works', id: 'process' },
   { label: 'Reviews', id: 'reviews' },
   { label: 'FAQ', id: 'faq' },
   { label: 'Contact', id: 'contact' },

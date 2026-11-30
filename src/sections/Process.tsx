@@ -28,12 +28,12 @@ export function Process() {
 
   return (
     <section ref={root} id="process" aria-labelledby="process-title" className="bg-paper">
-      <SectionBar index="03" label="How it works" />
+      <SectionBar index="06" label="How it works" />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading
           id="process-title"
           lines={[['From the first', 'meeting'], 'to the final fitting']}
-          text="Gown or suit, every piece goes through the same four steps."
+          text="What happens after you book. Gown or suit, every piece goes through the same four steps."
         />
 
         <div data-steps className="relative mt-16 md:mt-24">

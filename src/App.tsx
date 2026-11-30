@@ -6,6 +6,7 @@ import { Navigation } from './sections/Navigation'
 import { Hero } from './sections/Hero'
 import { Intro } from './sections/Intro'
 import { Collections } from './sections/Collections'
+import { Approach } from './sections/Approach'
 import { Process } from './sections/Process'
 import { Lookbook } from './sections/Lookbook'
 import { Films } from './sections/Films'
@@ -32,15 +33,17 @@ export default function App() {
       <Navigation />
       <main id="main">
         <Hero />
+        {/* Who we are, what we make, the work itself, how it is made for you, then booking. */}
         <Intro />
+        <Approach />
         <Collections onExplore={setEnquiry} />
-        <Process />
         <Lookbook />
         <Films />
+        <CtaBand />
+        <Process />
         <Testimonials />
         <Faq />
         <Appointment preselectedType={enquiry} />
-        <CtaBand />
       </main>
       <Footer />
       <QuickContact />

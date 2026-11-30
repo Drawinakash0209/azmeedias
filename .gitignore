@@ -3,3 +3,8 @@ dist
 .env
 .env.local
 .vercel
+
+# local only
+tsconfig.tsbuildinfo
+RoyaleBlackstone.otf
+/video/hero-source-*.mp4

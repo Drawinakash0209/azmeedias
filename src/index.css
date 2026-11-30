@@ -33,6 +33,14 @@
       transform: none;
     }
   }
+  @keyframes drift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
   @keyframes scroll-line {
     0% {
       transform: scaleY(0);

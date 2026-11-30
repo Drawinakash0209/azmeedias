@@ -8,10 +8,12 @@ import { cn } from '../lib/cn'
 /**
  * The hero film, and how it maps onto the scroll.
  *
- * The footage is five seconds long (120 frames at 24fps) and is cut in three parts:
- *   frames   0–24   a figure emerging from darkness
- *   frames  25–77   close details: cufflink, buttoning, lapel, shoulder
- *   frames  78–119  the walk towards camera; the tagline is part of the footage from ~frame 88
+ * The footage is ten seconds long (240 frames at 24fps) and is cut into seven shots:
+ *   0.00–0.13  the gown and the suit on their stands
+ *   0.13–0.36  the bride: lace gown, then an embroidered sari blouse
+ *   0.36–0.48  the groom fastening his jacket
+ *   0.48–0.72  the workroom: cutting lace, hand embroidery
+ *   0.72–1.00  the couple walking away together
  * The caption timings below are fractions of the film (0–1) chosen to sit on those cuts.
  */
 const FILM = {
@@ -21,20 +23,19 @@ const FILM = {
   play: '/video/hero.mp4',
   poster: '/video/hero-poster.jpg',
   fps: 24,
-  /** Touch playback stops here, just before the tagline in the footage (it would be cropped on a tall screen). */
-  holdAt: 3.5,
 }
 
 /** How far the visitor scrolls while the film is pinned, in viewport heights. */
-const SCROLL_LENGTH = 1.5
+const SCROLL_LENGTH = 3
 
 const captions = [
-  { id: 'detail', index: '02', label: 'Detail', lines: ['Fabric, fit', 'and finish'], from: 0.215, to: 0.435 },
-  { id: 'silhouette', index: '03', label: 'Fit', lines: ['Cut to your', 'measurements'], from: 0.47, to: 0.64 },
+  { id: 'her', index: '02', label: 'For her', lines: ['Bridal gowns', 'and saris'], from: 0.14, to: 0.35 },
+  { id: 'him', index: '03', label: 'For him', lines: ['Suits cut to', 'your measurements'], from: 0.37, to: 0.475 },
+  { id: 'craft', index: '04', label: 'The workroom', lines: ['Cut, stitched and', 'finished by hand'], from: 0.495, to: 0.71 },
 ] as const
 
 /** When the opening caption leaves, and when the final reveal arrives. */
-const OPENING_OUT = 0.13
+const OPENING_OUT = 0.1
 const FINAL_IN = 0.74
 
 type Mode = 'scrub' | 'film' | 'still'
@@ -163,19 +164,15 @@ export function Hero() {
     }
   }, [scrub])
 
-  // Touch devices: play the film once, then rest on the walk. No pinning, no scroll-jacking.
+  // Touch devices: play the film once and rest on its last frame, the couple. No pinning, no scroll-jacking.
   useEffect(() => {
     const v = video.current
     if (mode !== 'film') return
 
-    const hold = () => {
-      if (v && !v.paused && v.currentTime >= FILM.holdAt) v.pause()
-    }
     if (v) {
       v.muted = true
       // Autoplay can be refused (low-power mode, browser policy). The poster simply stays.
       v.play().catch(() => {})
-      gsap.ticker.add(hold)
     }
 
     const ctx = gsap.context(() => {
@@ -190,10 +187,7 @@ export function Hero() {
       gsap.to('[data-final]', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: away })
     }, section)
 
-    return () => {
-      gsap.ticker.remove(hold)
-      ctx.revert()
-    }
+    return () => ctx.revert()
   }, [mode])
 
   return (
@@ -282,7 +276,7 @@ export function Hero() {
 
               <h1
                 className={cn(
-                  'mt-6 overflow-hidden pb-[0.08em] font-serif leading-[0.88] font-light tracking-[0.02em]',
+                  'mt-6 overflow-hidden pb-[0.08em] font-serif leading-[0.88] font-light tracking-[-0.01em]',
                   scrub ? 'text-[clamp(2.4rem,8.4vw,8rem)]' : 'text-[clamp(2.4rem,10vw,9.5rem)]',
                 )}
               >
@@ -292,11 +286,7 @@ export function Hero() {
               </h1>
 
               <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-center sm:gap-12">
-                {/* The scrubbed footage carries the tagline itself, so it is not set a second time on top of it. */}
-                <p
-                  data-final-fade
-                  className={cn('text-[1.05rem] text-ivory/80', scrub && 'sr-only')}
-                >
+                <p data-final-fade className="text-[1.05rem] text-ivory/80">
                   “{site.tagline}”
                 </p>
                 <div data-final-fade>

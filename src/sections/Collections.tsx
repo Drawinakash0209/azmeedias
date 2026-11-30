@@ -49,11 +49,12 @@ export function Collections({ onExplore }: Props) {
 
   return (
     <section id="collections" aria-labelledby="collections-title" className="bg-cream">
-      <SectionBar index="02" label="Collections" />
+      <SectionBar index="03" label="Collections" />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading
           id="collections-title"
           lines={['Collections for the', ['bride', 'and the groom']]}
+          text="This is what we make. Choose bride or groom to see the pieces."
           aside={switcher}
         />
 

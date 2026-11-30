@@ -15,7 +15,7 @@ export function Films() {
     <section id="films" aria-labelledby="films-title" className="bg-paper">
       <SectionBar index="05" label="Films" />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
-        <SectionHeading id="films-title" lines={['Films']} text="Short films from our studio and our weddings." />
+        <SectionHeading id="films-title" lines={['Films']} text="The same work in motion, in short films from our studio and our weddings." />
 
         <div className="mt-14 grid gap-6 md:mt-20 md:grid-cols-12">
           <Reveal className="md:col-span-8">

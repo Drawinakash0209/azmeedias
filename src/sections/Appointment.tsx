@@ -136,7 +136,7 @@ export function Appointment({ preselectedType }: Props) {
 
   return (
     <section id="appointment" aria-labelledby="appointment-title" className="relative bg-cream">
-      <SectionBar index="08" label="Appointments" />
+      <SectionBar index="09" label="Appointments" />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-28">
         <SectionHeading id="appointment-title" lines={[['Book an', 'appointment']]} />
       </div>
