@@ -105,8 +105,3 @@ export function RingsDivider({ className }: { className?: string }) {
     </Divider>
   )
 }
-
-/** A string of jasmine flowers and buds, as worn in a bride's hair (see .garland-border in index.css). */
-export function GarlandBorder({ className, reverse = false }: { className?: string; reverse?: boolean }) {
-  return <div aria-hidden="true" className={cn('garland-border text-gold', reverse && 'garland-border-reverse', className)} />
-}

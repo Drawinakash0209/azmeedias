@@ -1,68 +1,81 @@
 import { useContent } from '../content/context'
-import { isDark } from '../content/theme'
 import { RingsDivider } from '../components/ui/Ornament'
 import { AnchorLink } from '../components/ui/AnchorLink'
 import { button } from '../components/ui/Button'
-import { imageSrc } from '../components/ui/ParallaxImage'
-import { ParallaxImage } from '../components/ui/ParallaxImage'
+import { imageSrc, imageSrcSet } from '../components/ui/ParallaxImage'
 import { Reveal } from '../components/ui/Reveal'
 import { RevealText } from '../components/ui/RevealText'
 import { SectionBar } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
 
+const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI']
+
 /**
- * Editorial checkerboard: each row pairs a quiet coloured panel (label, small inset photo,
- * one paragraph, number) with a full-bleed photograph, alternating sides.
- * Then a centred statement and a slowly drifting strip of photographs.
+ * Vision, craft, experience: three columns on a deep wine band, divided by gold hairlines.
+ * Each has a Roman numeral, a square-cut photograph with a round detail photo, and one paragraph.
+ * The middle column sits lower for rhythm. Then a centred statement and a drifting strip of photographs.
  */
 export function Approach() {
   const { site, approach } = useContent()
   return (
     <section id="approach" aria-labelledby="approach-title" className="bg-paper">
-      <SectionBar index="02" label={approach.bar} />
-      <h2 id="approach-title" className="sr-only">
-        {approach.bar}
-      </h2>
+      <div className="bg-maroon-deep text-ivory">
+        <SectionBar index="02" label={approach.bar} />
 
-      {approach.rows.map((row, i) => {
-        const photoFirst = i % 2 === 1
-        const dark = isDark(row.tone)
-        return (
-          <div key={i} className="grid md:grid-cols-2">
-            {/* Text panel */}
-            <div
-              className={cn('relative flex flex-col px-6 py-10 md:aspect-[8/9] md:px-10 md:py-10', photoFirst && 'md:order-2')}
-              style={{ backgroundColor: row.tone }}
-            >
-              <p className={cn('text-[0.8125rem] tracking-[0.08em] uppercase', dark ? 'text-gold' : 'text-maroon-deep/80')}>{row.label}</p>
-
-              <div className="flex flex-1 flex-col items-center justify-center gap-10 py-12 text-center md:py-0">
-                <ParallaxImage
-                  name={row.inset}
-                  alt={row.insetAlt}
-                  sizes="(min-width: 768px) 14vw, 40vw"
-                  className="aspect-[3/4] w-[42%] max-w-[220px] md:w-[30%]"
-                />
-                <Reveal as="p" className={cn('max-w-sm text-[1rem] leading-[1.7] md:text-[1.05rem]', dark ? 'text-ivory/90' : 'text-ink/85')}>
-                  {row.text}
-                </Reveal>
-              </div>
-
-              <p className={cn('text-[0.8125rem] tabular-nums', dark ? 'text-ivory/60' : 'text-ink/60')}>({String(i + 1).padStart(2, '0')})</p>
-            </div>
-
-            {/* Photograph */}
-            <ParallaxImage
-              name={row.image}
-              alt={row.alt}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              position={row.position}
-              unveil={false}
-              className={cn('aspect-[4/5] md:aspect-[8/9]', photoFirst && 'md:order-1')}
-            />
+        <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-28 md:px-10 md:pt-28 md:pb-40">
+          <div className="grid gap-8 md:grid-cols-12 md:items-end">
+            <RevealText as="h2" id="approach-title" className="display text-[clamp(2.6rem,6vw,5.8rem)] md:col-span-8" lines={approach.heading} />
+            <Reveal as="p" className="max-w-xs text-[0.95rem] leading-[1.7] text-ivory/65 md:col-span-4 md:justify-self-end md:text-right">
+              {approach.intro}
+            </Reveal>
           </div>
-        )
-      })}
+
+          <ol className="mt-20 grid md:mt-28 md:grid-cols-3">
+            {approach.rows.map((row, i) => (
+              <li
+                key={i}
+                className={cn(
+                  'py-10 md:px-8 md:py-0 lg:px-12',
+                  i > 0 && 'border-t border-gold/25 md:border-t-0 md:border-l',
+                  i % 3 === 0 && 'md:pl-0 lg:pl-0',
+                  i % 3 === 2 && 'md:pr-0 lg:pr-0',
+                  i % 3 === 1 && 'md:pt-24',
+                )}
+              >
+                <Reveal>
+                  <article className="group">
+                    <header className="flex items-baseline justify-between gap-4 border-b border-gold/25 pb-4">
+                      <h3 className="eyebrow text-gold">{row.label}</h3>
+                      <span className="font-serif text-[1.6rem] leading-none italic text-gold/90">{numerals[i] ?? i + 1}</span>
+                    </header>
+
+                    <div className="relative mt-8">
+                      <div className="aspect-[4/5] overflow-hidden bg-night">
+                        <img
+                          src={imageSrc(row.image)}
+                          srcSet={imageSrcSet(row.image)}
+                          sizes="(min-width: 768px) 30vw, 90vw"
+                          alt={row.alt}
+                          loading="lazy"
+                          decoding="async"
+                          style={{ objectPosition: row.position }}
+                          className="tone size-full object-cover transition-transform duration-[1800ms] ease-lux group-hover:scale-[1.04]"
+                        />
+                      </div>
+                      {/* Round detail photo, ringed in a gold hairline */}
+                      <div className="absolute -bottom-10 right-6 size-24 overflow-hidden rounded-full border-4 border-maroon-deep ring-1 ring-gold/60 md:size-28">
+                        <img src={imageSrc(row.inset)} alt={row.insetAlt} loading="lazy" decoding="async" className="tone size-full object-cover" />
+                      </div>
+                    </div>
+
+                    <p className="mt-16 max-w-sm font-serif text-[1.3rem] leading-[1.45] text-ivory/90 md:text-[1.4rem]">{row.text}</p>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
 
       {/* Statement */}
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-14 text-center md:px-10 md:pt-32 md:pb-16">

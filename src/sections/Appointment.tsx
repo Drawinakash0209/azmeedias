@@ -17,6 +17,7 @@ import { ParallaxImage } from '../components/ui/ParallaxImage'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
+import { realReviews } from '../lib/reviews'
 
 /**
  * `idle`   – filling in the form
@@ -60,7 +61,7 @@ function Field({ label, error, optional, className, children }: FieldProps) {
 type Props = { preselectedType?: string }
 
 export function Appointment({ preselectedType }: Props) {
-  const { site, appointment } = useContent()
+  const { site, appointment, reviews } = useContent()
   const [values, setValues] = useState<AppointmentValues>(emptyAppointment)
   const [errors, setErrors] = useState<AppointmentErrors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof AppointmentValues, boolean>>>({})
@@ -137,7 +138,7 @@ export function Appointment({ preselectedType }: Props) {
 
   return (
     <section id="appointment" aria-labelledby="appointment-title" className="relative bg-cream">
-      <SectionBar index="09" label={appointment.bar} />
+      <SectionBar index={realReviews(reviews.items).length ? '10' : '09'} label={appointment.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-28">
         <SectionHeading id="appointment-title" lines={appointment.heading} />
       </div>
@@ -150,12 +151,12 @@ export function Appointment({ preselectedType }: Props) {
           <Reveal className="mt-12">
             <div className="flex flex-col gap-6">
               <a href={telUrl(site.phone) ?? '#contact'} className="group inline-flex items-center gap-5">
-                <span className="flex size-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 ease-lux group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                <span className="flex size-12 items-center justify-center rounded-full border border-gold/50 text-gold-deep transition-colors duration-500 ease-lux group-hover:border-maroon group-hover:bg-maroon group-hover:text-ivory">
                   <Phone size={17} strokeWidth={1.25} aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="eyebrow block text-stone">Prefer to talk?</span>
-                  <span className="link-line mt-1 inline-block text-[1.1rem]">Call {site.phone || placeholders.phone}</span>
+                  <span className="eyebrow block text-gold-deep">Prefer to talk?</span>
+                  <span className="link-line mt-1.5 inline-block font-serif text-[1.35rem]">Call {site.phone || placeholders.phone}</span>
                 </span>
               </a>
               <a
@@ -164,12 +165,12 @@ export function Appointment({ preselectedType }: Props) {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-5"
               >
-                <span className="flex size-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 ease-lux group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                <span className="flex size-12 items-center justify-center rounded-full border border-gold/50 text-gold-deep transition-colors duration-500 ease-lux group-hover:border-maroon group-hover:bg-maroon group-hover:text-ivory">
                   <MessageCircle size={18} strokeWidth={1.25} aria-hidden="true" />
                 </span>
                 <span>
-                  <span className="eyebrow block text-stone">Or message us</span>
-                  <span className="link-line mt-1 inline-block text-[1.1rem]">WhatsApp</span>
+                  <span className="eyebrow block text-gold-deep">Or message us</span>
+                  <span className="link-line mt-1.5 inline-block font-serif text-[1.35rem]">WhatsApp</span>
                 </span>
               </a>
             </div>
@@ -193,7 +194,7 @@ export function Appointment({ preselectedType }: Props) {
           </div>
         </div>
 
-        <div className="border border-ink/15 bg-white p-6 sm:p-9 md:p-12 lg:col-span-8 lg:self-start">
+        <div className="border border-gold/30 bg-paper p-6 outline outline-1 outline-offset-[6px] outline-gold/15 sm:p-9 md:p-14 lg:col-span-8 lg:self-start">
           <AnimatePresence mode="wait" initial={false}>
             {showForm ? (
               <motion.form

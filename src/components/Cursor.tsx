@@ -28,7 +28,7 @@ export function Cursor() {
       const active = !!(e.target as Element).closest?.('a, button, select, [data-cursor]')
       gsap.to(el, {
         scale: active ? 2.1 : 1,
-        backgroundColor: active ? 'rgba(198,165,107,0.12)' : 'rgba(198,165,107,0)',
+        backgroundColor: active ? 'rgba(232,163,23,0.16)' : 'rgba(232,163,23,0)',
         duration: 0.5,
         ease: 'power3.out',
         overwrite: 'auto',

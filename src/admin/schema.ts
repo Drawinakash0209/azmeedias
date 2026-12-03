@@ -108,9 +108,9 @@ export const sections: Section[] = [
     fields: [
       { kind: 'color', key: 'maroon', label: 'Maroon', help: 'Section headers, buttons, numbers.' },
       { kind: 'color', key: 'maroonDeep', label: 'Deep maroon', help: 'Footer, booking banner, menu on phones.' },
-      { kind: 'color', key: 'gold', label: 'Gold', help: 'Jasmine and ring ornaments, highlights, the opening film button.' },
-      { kind: 'color', key: 'tea', label: 'Tea green', help: 'Background of the Films section.' },
-      { kind: 'color', key: 'blush', label: 'Blush', help: 'Background of the Reviews section. Keep it light.' },
+      { kind: 'color', key: 'gold', label: 'Saffron gold', help: 'Highlights, the ceremonies ribbon, the opening film button.' },
+      { kind: 'color', key: 'tea', label: 'Films background', help: 'Background of the Films section. Keep it dark.' },
+      { kind: 'color', key: 'blush', label: 'Reviews background', help: 'Background of the Reviews section. Keep it light.' },
     ],
   },
   {
@@ -167,7 +167,7 @@ export const sections: Section[] = [
   {
     id: 'ceremonies',
     title: 'Ceremonies band',
-    description: 'The moving maroon ribbon of wedding ceremonies under the introduction.',
+    description: 'The moving ribbon of wedding ceremonies under the introduction.',
     fields: [
       { kind: 'text', key: 'eyebrow', label: 'Line above the ribbon' },
       { kind: 'lines', key: 'items', label: 'Ceremonies', help: 'One per line. Leave empty to hide the band.', rows: 6 },
@@ -176,19 +176,20 @@ export const sections: Section[] = [
   {
     id: 'approach',
     title: 'Our approach',
-    description: 'Coloured panels with photos, a statement and the moving strip of photos.',
+    description: 'Bright cards on a maroon band (vision, craft, experience), a statement and the moving strip of photos.',
     fields: [
       bar(),
+      heading(),
+      { kind: 'textarea', key: 'intro', label: 'Text beside the heading', rows: 2 },
       {
         kind: 'list',
         key: 'rows',
-        label: 'Panels',
-        itemTitle: (r) => r.label || 'Panel',
-        blank: () => ({ label: '', text: '', inset: 'detail-rings', insetAlt: '', image: 'bridal-couture', alt: '', position: '50% 50%', tone: '#d6cdbf' }),
+        label: 'Cards',
+        itemTitle: (r) => r.label || 'Card',
+        blank: () => ({ label: '', text: '', inset: 'detail-rings', insetAlt: '', image: 'bridal-couture', alt: '', position: '50% 50%' }),
         fields: [
           { kind: 'text', key: 'label', label: 'Label' },
           { kind: 'textarea', key: 'text', label: 'Text', rows: 3 },
-          { kind: 'color', key: 'tone', label: 'Panel colour', help: 'The text turns light or dark automatically to stay readable.' },
           { kind: 'image', key: 'inset', label: 'Small photo' },
           { kind: 'text', key: 'insetAlt', label: 'Small photo description' },
           { kind: 'image', key: 'image', label: 'Large photo', positionKey: 'position' },
@@ -288,7 +289,29 @@ export const sections: Section[] = [
         fields: [
           { kind: 'text', key: 'title', label: 'Title' },
           { kind: 'textarea', key: 'text', label: 'Text', rows: 2 },
-          { kind: 'image', key: 'image', label: 'Photo' },
+          { kind: 'image', key: 'image', label: 'Photo', positionKey: 'position' },
+          { kind: 'text', key: 'alt', label: 'Photo description' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'clients',
+    title: 'Our clients',
+    description: 'Real photos of clients collecting their outfits, under the workroom sign. Only use photos the clients agreed to share. Remove every photo to hide the section.',
+    fields: [
+      bar(),
+      heading(),
+      { kind: 'textarea', key: 'text', label: 'Text', rows: 2 },
+      {
+        kind: 'list',
+        key: 'items',
+        label: 'Photos',
+        itemTitle: (p) => p.caption || 'Photo',
+        blank: () => ({ image: 'client-collection', caption: '', alt: '', position: '50% 40%' }),
+        fields: [
+          { kind: 'image', key: 'image', label: 'Photo', positionKey: 'position' },
+          { kind: 'text', key: 'caption', label: 'Caption' },
           { kind: 'text', key: 'alt', label: 'Photo description' },
         ],
       },

@@ -1,28 +1,25 @@
 import type { ReactNode } from 'react'
 import { useContent } from '../../content/context'
 import { Reveal } from './Reveal'
-import { GarlandBorder } from './Ornament'
 import { RevealText } from './RevealText'
 import { cn } from '../../lib/cn'
 
 /** A heading line: a phrase, or two phrases joined with a space. */
 export type HeadingLine = string | readonly [string, string]
 
-/** Maroon strip that opens a section (brand · section name · number), edged with a string of jasmine. */
-export function SectionBar({ index, label, light = false }: { index: string; label: string; light?: boolean }) {
+/**
+ * The quiet running header that opens a section: brand · section name · number, set small between
+ * two hairlines. It takes the section's own background and text colour.
+ */
+export function SectionBar({ index, label, className }: { index: string; label: string; className?: string }) {
   const { site } = useContent()
   return (
-    <div className={cn(light ? 'bg-ivory text-ink' : 'bg-maroon text-ivory')}>
-      <div className="mx-auto grid h-12 max-w-[1600px] grid-cols-3 items-center px-5 text-[0.8125rem] md:h-14 md:px-10">
-        <span className="font-serif text-[1rem] tracking-[0.005em]">{site.name}</span>
-        <span className="text-center tracking-[0.08em] uppercase">{label}</span>
-        <span className={cn('text-right tabular-nums', !light && 'text-gold')}>({index})</span>
+    <div className={cn('mx-auto max-w-[1600px] px-5 pt-6 md:px-10 md:pt-8', className)}>
+      <div className="grid h-11 grid-cols-3 items-center border-y border-current/15 md:h-12">
+        <span className="font-serif text-[0.95rem] tracking-[0.01em] opacity-80">{site.name}</span>
+        <span className="eyebrow text-center">{label}</span>
+        <span className="text-right font-serif text-[0.95rem] italic text-gold tabular-nums">No. {index}</span>
       </div>
-      {!light && (
-        <div className="bg-maroon-deep py-1">
-          <GarlandBorder />
-        </div>
-      )}
     </div>
   )
 }

@@ -71,7 +71,9 @@ export function Lookbook() {
 
   return (
     <>
-      <SectionBar index="04" label={lookbook.bar} />
+      <div className="bg-cream">
+        <SectionBar index="04" label={lookbook.bar} />
+      </div>
       <section
         ref={section}
         id="lookbook"
@@ -104,7 +106,7 @@ export function Lookbook() {
                 data-plate
                 className="w-[62vw] shrink-0 snap-center will-change-transform sm:w-[36vw] lg:w-[19.5vw]"
               >
-                <div className="aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-sand lg:max-h-[62svh]">
+                <div className="aspect-[3/4] overflow-hidden bg-sand lg:max-h-[62svh]">
                   <img
                     src={imageSrc(p.image)}
                     srcSet={imageSrcSet(p.image)}

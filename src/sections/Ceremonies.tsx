@@ -1,9 +1,7 @@
 import { useContent } from '../content/context'
-import { Jasmine, GarlandBorder } from '../components/ui/Ornament'
 
 /**
- * A slowly moving maroon ribbon naming the wedding ceremonies of Sri Lanka's communities,
- * edged above with a string of jasmine (the next section's header carries the one below).
+ * A quiet ivory ribbon, slowly moving, naming the wedding ceremonies of Sri Lanka's communities.
  * Pauses on hover; still for reduced motion.
  */
 export function Ceremonies() {
@@ -16,14 +14,11 @@ export function Ceremonies() {
   const copy = Array.from({ length: Math.ceil(8 / items.length) }, () => items).flat()
 
   return (
-    <section id="ceremonies" aria-label={ceremonies.eyebrow || 'Wedding ceremonies'} className="bg-maroon-deep text-ivory">
-      <div className="pt-1">
-        <GarlandBorder reverse />
-      </div>
+    <section id="ceremonies" aria-label={ceremonies.eyebrow || 'Wedding ceremonies'} className="border-y border-gold/30 bg-cream text-maroon">
 
       <div className="pt-8 pb-10 md:pt-10 md:pb-12">
         {ceremonies.eyebrow && (
-          <p className="mb-6 px-5 text-center text-[0.8125rem] tracking-[0.12em] text-gold uppercase md:mb-8">
+          <p className="mb-6 px-5 text-center text-[0.8125rem] text-gold-deep md:mb-8 eyebrow">
             {ceremonies.eyebrow}
           </p>
         )}
@@ -39,8 +34,8 @@ export function Ceremonies() {
               <div key={k} className="flex shrink-0 items-center">
                 {copy.map((c, i) => (
                   <span key={i} className="flex items-center">
-                    <span className="display px-6 text-[clamp(1.7rem,3.4vw,3rem)] whitespace-nowrap md:px-10">{c}</span>
-                    <Jasmine animate={false} className="size-6 shrink-0 text-gold md:h-6 md:w-12" />
+                    <span className="display px-6 text-[clamp(1.7rem,3.4vw,3rem)] whitespace-nowrap italic md:px-12">{c}</span>
+                    <span className="size-1.5 shrink-0 rotate-45 bg-gold md:size-2" />
                   </span>
                 ))}
               </div>

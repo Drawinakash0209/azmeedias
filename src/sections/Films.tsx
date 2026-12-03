@@ -22,18 +22,18 @@ export function Films() {
         <div className="mt-14 grid gap-6 md:mt-20 md:grid-cols-12">
           <Reveal className="md:col-span-8">
             <VideoCard video={featured} onPlay={setPlaying} className="aspect-video" />
-            <p className="mt-3 flex justify-between text-[0.8125rem]">
-              <span>{featured.title}</span>
-              <span className="text-gold tabular-nums">(01)</span>
+            <p className="mt-5 flex items-baseline justify-between border-t border-ivory/15 pt-4">
+              <span className="font-serif text-[1.35rem]">{featured.title}</span>
+              <span className="font-serif text-[1rem] italic text-gold">No. 1</span>
             </p>
           </Reveal>
           <div className="grid gap-6 md:col-span-4">
             {rest.map((v, i) => (
               <Reveal key={v.title + i}>
                 <VideoCard video={v} onPlay={setPlaying} className="aspect-video" />
-                <p className="mt-3 flex justify-between text-[0.8125rem]">
-                  <span>{v.title}</span>
-                  <span className="text-gold tabular-nums">({String(i + 2).padStart(2, '0')})</span>
+                <p className="mt-4 flex items-baseline justify-between border-t border-ivory/15 pt-3">
+                  <span className="font-serif text-[1.1rem]">{v.title}</span>
+                  <span className="font-serif text-[0.95rem] italic text-gold">No. {i + 2}</span>
                 </p>
               </Reveal>
             ))}

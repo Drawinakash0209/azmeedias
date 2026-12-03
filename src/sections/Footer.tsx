@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { AtSign, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react'
 import { navLinks, placeholders, safeUrl, telUrl, whatsappUrl } from '../config/site'
 import { useContent } from '../content/context'
-import { GarlandBorder } from '../components/ui/Ornament'
+import { realReviews } from '../lib/reviews'
 import { AnchorLink } from '../components/ui/AnchorLink'
 
 type Item = { icon: LucideIcon; label: string; value: ReactNode; href?: string; external?: boolean; pending?: boolean }
@@ -10,10 +10,16 @@ type Item = { icon: LucideIcon; label: string; value: ReactNode; href?: string; 
 const instagramHandle = (url: string) => `@${url.replace(/\/+$/, '').split('/').pop()}`
 
 export function Footer() {
-  const { site, nav, footer } = useContent()
+  const { site, nav, footer, reviews } = useContent()
   const instagram = safeUrl(site.instagram)
   const contacts: Item[] = [
-  { icon: MapPin, label: 'Location', value: site.location },
+  {
+    icon: MapPin,
+    label: 'Location',
+    value: site.location,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name} ${site.descriptor} ${site.location}`)}`,
+    external: true,
+  },
   { icon: Phone, label: 'Telephone', value: site.phone || placeholders.phone, href: telUrl(site.phone), pending: !site.phone },
   {
     icon: MessageCircle,
@@ -35,9 +41,6 @@ export function Footer() {
 
   return (
     <footer id="contact" aria-labelledby="contact-title" className="bg-maroon-deep text-ivory">
-      <div className="pt-3">
-        <GarlandBorder />
-      </div>
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-10 md:px-10 md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
@@ -55,9 +58,9 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-2">
-            <p className="text-[0.8125rem] text-ivory/45">Explore</p>
+            <p className="eyebrow text-gold">Explore</p>
             <ul className="mt-6 space-y-3">
-              {navLinks(nav).map((l) => (
+              {navLinks(nav, realReviews(reviews.items).length ? [] : ['reviews']).map((l) => (
                 <li key={l.id}>
                   <AnchorLink to={l.id} className="link-line text-ivory/80 transition-colors hover:text-ivory">
                     {l.label}
@@ -73,25 +76,25 @@ export function Footer() {
           </nav>
 
           <div className="lg:col-span-5">
-            <p className="text-[0.8125rem] text-ivory/45">Contact</p>
+            <p className="eyebrow text-gold">Contact</p>
             <ul className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2">
               {contacts.map(({ icon: Icon, label, value, href, external, pending }) => (
                 <li key={label} className="flex gap-4">
-                  <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
+                  <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold">
                     <Icon size={15} strokeWidth={1.4} aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[0.8125rem] text-ivory/45">{label}</span>
+                    <span className="eyebrow block text-ivory/45">{label}</span>
                     {href ? (
                       <a
                         href={href}
-                        className="link-line mt-1 inline-block [overflow-wrap:anywhere]"
+                        className="link-line mt-1.5 inline-block font-serif text-[1.15rem] [overflow-wrap:anywhere]"
                         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       >
                         {value}
                       </a>
                     ) : (
-                      <span className={`mt-1 block [overflow-wrap:anywhere] ${pending ? 'text-ivory/40' : ''}`}>{value}</span>
+                      <span className={`mt-1.5 block font-serif text-[1.15rem] [overflow-wrap:anywhere] ${pending ? 'text-ivory/40' : ''}`}>{value}</span>
                     )}
                   </span>
                 </li>

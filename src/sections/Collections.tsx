@@ -16,7 +16,7 @@ type Props = { onExplore: (enquiry: string) => void }
 
 export function Collections({ onExplore }: Props) {
   const { collections } = useContent()
-  const [side, setSide] = useState<Side>('her')
+  const [side, setSide] = useState<Side>('him')
   const tabs: Array<{ id: Side; label: string }> = [
     { id: 'her', label: collections.herTab },
     { id: 'him', label: collections.himTab },

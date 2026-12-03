@@ -2,23 +2,28 @@
 
 @theme {
   /* Light theme. Dark tones are kept for the hero film, the call-to-action band and the footer. */
-  --color-paper: #ffffff;
-  --color-cream: #faf9f7; /* barely-off white, to tell neighbouring sections apart */
-  --color-sand: #f0eeeb; /* image placeholders */
-  --color-stone: #6b6358;
-  --color-ink: #17140f;
-  --color-night: #100e0b;
-  --color-gold: #c5a059; /* champagne gold: ornaments, highlights */
-  --color-gold-deep: #8a6936;
-  --color-ivory: #f7efe2;
+  --color-paper: #fffdf9; /* pure warm white */
+  --color-cream: #f8f3ea; /* ivory, to tell neighbouring sections apart */
+  --color-sand: #ede4d6; /* image placeholders */
+  --color-stone: #776a5e;
+  --color-ink: #1b1513;
+  --color-night: #120c0a;
+  --color-gold: #b8935a; /* antique gold: hairlines, numbers, accents */
+  --color-gold-deep: #8c6a3a;
+  --color-ivory: #f8f1e6;
+  --color-petal: #f1e7da; /* parchment: light panels */
 
-  /* Wedding accents. Overridden at runtime by the admin's Colours section (src/content/theme.ts). */
-  --color-maroon: #7a1a2e; /* section bars, buttons */
-  --color-maroon-deep: #3f0c18; /* footer and dark panels */
-  --color-tea: #1d4a3a; /* tea-country green: films */
-  --color-blush: #f4ddd3; /* blush: reviews */
+  /*
+   * Local Sri Lankan wedding colours, deepened for a rich, quiet finish: oxblood maroon,
+   * antique gold, deep tea green and ivory parchment.
+   * Overridden at runtime by the admin's Colours section (src/content/theme.ts).
+   */
+  --color-maroon: #6e1424; /* oxblood: accents, buttons */
+  --color-maroon-deep: #2b0b12; /* deep wine: footer and dark bands */
+  --color-tea: #15100e; /* warm near-black: the films 'cinema' */
+  --color-blush: #f6efe4; /* parchment: reviews */
 
-  /* Wordmark only */
+  /* Display: headings and the wordmark */
   --font-serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
   /* Everything else: one grotesk family, set large and light for display */
   --font-sans: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
@@ -84,7 +89,7 @@
     overflow-x: clip; /* clip, not hidden: hidden would break the sticky hero */
   }
   ::selection {
-    background: var(--color-gold);
+    background: var(--color-maroon);
     color: var(--color-paper);
   }
   :focus-visible {
@@ -118,20 +123,25 @@
 @layer components {
   /* Small uppercase label used throughout */
   .eyebrow {
-    font-size: 0.8125rem;
-    font-weight: 400;
-    letter-spacing: 0;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
   }
-  /* Large light display type */
+  /* Large display type: a high-contrast Didone serif, set tight and calm */
   .display {
-    font-family: var(--font-display);
-    font-weight: 300;
-    letter-spacing: -0.045em;
-    line-height: 0.98;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+  }
+  .display em {
+    font-style: italic;
+    color: var(--color-gold-deep);
   }
   /* One shared grade so every photograph sits in the same world */
   .tone {
-    filter: saturate(0.9) contrast(1.02);
+    filter: saturate(0.94) contrast(1.03);
     transition:
       filter 1.2s var(--ease-lux),
       transform 1.6s var(--ease-lux);
@@ -163,33 +173,6 @@
   }
   .no-scrollbar::-webkit-scrollbar {
     display: none;
-  }
-  /*
-   * A string of jasmine: flower, bud, flower… on a fine thread, as worn in a bride's hair.
-   * Takes the text colour, so `text-gold garland-border` draws it in gold.
-   */
-  .garland-border {
-    height: 14px;
-    background-color: currentColor;
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 6.6h28v.8H0z'/%3E%3Ccircle cx='7' cy='4' r='2.1'/%3E%3Ccircle cx='9.85' cy='6.07' r='2.1'/%3E%3Ccircle cx='8.76' cy='9.43' r='2.1'/%3E%3Ccircle cx='5.24' cy='9.43' r='2.1'/%3E%3Ccircle cx='4.15' cy='6.07' r='2.1'/%3E%3Cellipse cx='21' cy='7' rx='2.8' ry='1.7'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cpath d='M0 6.6h28v.8H0z'/%3E%3Ccircle cx='7' cy='4' r='2.1'/%3E%3Ccircle cx='9.85' cy='6.07' r='2.1'/%3E%3Ccircle cx='8.76' cy='9.43' r='2.1'/%3E%3Ccircle cx='5.24' cy='9.43' r='2.1'/%3E%3Ccircle cx='4.15' cy='6.07' r='2.1'/%3E%3Cellipse cx='21' cy='7' rx='2.8' ry='1.7'/%3E%3C/svg%3E");
-    -webkit-mask-repeat: repeat-x;
-    mask-repeat: repeat-x;
-    -webkit-mask-size: 28px 14px;
-    mask-size: 28px 14px;
-    -webkit-mask-position: 0 center;
-    mask-position: 0 center;
-    /* Drifts slowly sideways; stilled for reduced motion (see base layer). */
-    animation: garland-drift 3.2s linear infinite;
-  }
-  .garland-border-reverse {
-    animation-direction: reverse;
-  }
-  @keyframes garland-drift {
-    to {
-      -webkit-mask-position: 28px center;
-      mask-position: 28px center;
-    }
   }
 
   /*

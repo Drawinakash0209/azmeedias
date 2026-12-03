@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { navLinks } from '../config/site'
+import { realReviews } from '../lib/reviews'
 import { useContent } from '../content/context'
 import { AnchorLink } from '../components/ui/AnchorLink'
 import { button } from '../components/ui/Button'
@@ -30,8 +31,8 @@ function usePastHero() {
 }
 
 export function Navigation() {
-  const { site, nav } = useContent()
-  const links = navLinks(nav)
+  const { site, nav, reviews } = useContent()
+  const links = navLinks(nav, realReviews(reviews.items).length ? [] : ['reviews'])
   const past = usePastHero()
   const [open, setOpen] = useState(false)
   const reduced = useReducedMotion()

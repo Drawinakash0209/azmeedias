@@ -7,16 +7,17 @@ import { circle } from '../components/ui/Button'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
+import { realReviews } from '../lib/reviews'
 
 export function Faq() {
-  const { site, faq } = useContent()
+  const { site, faq, reviews } = useContent()
   const [open, setOpen] = useState<number | null>(0)
   const reduced = useReducedMotion()
   const base = useId()
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="bg-paper">
-      <SectionBar index="08" label={faq.bar} />
+      <SectionBar index={realReviews(reviews.items).length ? '09' : '08'} label={faq.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading id="faq-title" lines={faq.heading} />
 
@@ -33,12 +34,12 @@ export function Faq() {
             </a>
           </Reveal>
 
-          <Reveal as="ul" className="border-t border-ink/15 lg:col-span-8">
+          <Reveal as="ul" className="border-t border-gold/30 lg:col-span-8">
             {faq.items.map((f, i) => {
               const isOpen = open === i
               const id = `${base}-${i}`
               return (
-                <li key={i} className="border-b border-ink/15">
+                <li key={i} className="border-b border-gold/25">
                   <h3>
                     <button
                       type="button"
@@ -46,15 +47,15 @@ export function Faq() {
                       aria-expanded={isOpen}
                       aria-controls={`${id}-a`}
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="grid w-full grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-[4rem_1fr_auto] md:py-7"
+                      className="group grid w-full grid-cols-[3rem_1fr_auto] items-center gap-4 py-7 text-left transition-colors duration-500 hover:text-maroon md:grid-cols-[4rem_1fr_auto] md:py-8"
                     >
-                      <span className="text-[0.8125rem] text-maroon tabular-nums">({String(i + 1).padStart(2, '0')})</span>
-                      <span className="text-[1.15rem] leading-snug tracking-[-0.02em] md:text-[1.35rem]">{f.q}</span>
+                      <span className="font-serif text-[1rem] italic text-gold-deep tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="font-serif text-[1.3rem] leading-snug md:text-[1.6rem]">{f.q}</span>
                       <Plus
                         size={20}
                         strokeWidth={1.25}
                         aria-hidden="true"
-                        className={cn('text-maroon transition-transform duration-500 ease-lux', isOpen && 'rotate-45')}
+                        className={cn('text-gold-deep transition-transform duration-500 ease-lux', isOpen && 'rotate-45')}
                       />
                     </button>
                   </h3>

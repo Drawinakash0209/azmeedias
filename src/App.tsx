@@ -11,6 +11,7 @@ import { Approach } from './sections/Approach'
 import { Process } from './sections/Process'
 import { Lookbook } from './sections/Lookbook'
 import { Films } from './sections/Films'
+import { Clients } from './sections/Clients'
 import { Testimonials } from './sections/Testimonials'
 import { Faq } from './sections/Faq'
 import { Appointment } from './sections/Appointment'
@@ -43,6 +44,7 @@ export default function App() {
         <Films />
         <CtaBand />
         <Process />
+        <Clients />
         <Testimonials />
         <Faq />
         <Appointment preselectedType={enquiry} />

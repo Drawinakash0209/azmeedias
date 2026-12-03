@@ -16,7 +16,9 @@ export const placeholders = {
 /** Section ids in page order; their labels come from content.nav */
 export const navIds = ['collections', 'lookbook', 'films', 'process', 'reviews', 'faq', 'contact'] as const
 
-export const navLinks = (nav: SiteContent['nav']) => navIds.map((id) => ({ id, label: nav[id] }))
+/** Menu links; sections with nothing to show yet (e.g. no real reviews) are left out. */
+export const navLinks = (nav: SiteContent['nav'], hide: readonly string[] = []) =>
+  navIds.filter((id) => !hide.includes(id)).map((id) => ({ id, label: nav[id] }))
 
 const digits = (v: string) => v.replace(/[^\d]/g, '')
 
