@@ -1,3 +1,4 @@
+import { Mandala } from '../components/ui/Mandala'
 import type { ReactNode } from 'react'
 import { AtSign, MapPin, MessageCircle, Phone, type LucideIcon } from 'lucide-react'
 import { navLinks, placeholders, safeUrl, telUrl, whatsappUrl } from '../config/site'
@@ -33,7 +34,8 @@ export function Footer() {
   ]
 
   return (
-    <footer id="contact" aria-labelledby="contact-title" className="bg-night text-ivory">
+    <footer id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden bg-maroon-deep text-ivory">
+      <Mandala className="absolute top-16 -right-[20rem] -z-10 w-[40rem] text-gold opacity-[0.12] md:-right-[14rem] md:w-[46rem]" />
       <div className="mx-auto max-w-[1600px] px-5 pt-24 pb-10 md:px-10 md:pt-28">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
@@ -107,7 +109,7 @@ export function Footer() {
 
       {/* Oversized wordmark, cut off by the bottom edge */}
       <div aria-hidden="true" className="overflow-hidden">
-        <p className="-mb-[0.22em] text-center font-serif text-[19vw] leading-[0.9] tracking-[-0.03em] whitespace-nowrap text-ivory/90">
+        <p className="-mb-[0.22em] text-center font-serif text-[19vw] leading-[0.9] tracking-[-0.03em] whitespace-nowrap text-gold/90">
           {site.name}
         </p>
       </div>

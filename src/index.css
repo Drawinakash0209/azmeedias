@@ -2,15 +2,20 @@
 
 @theme {
   /* Light theme. Dark tones are kept for the hero film, the call-to-action band and the footer. */
-  --color-paper: #fbf8f3;
-  --color-cream: #f3ede3;
-  --color-sand: #e8dfd1;
-  --color-stone: #6b6358;
-  --color-ink: #17140f;
-  --color-night: #100e0b;
-  --color-gold: #b8955e;
-  --color-gold-deep: #8a6936;
-  --color-ivory: #f4efe6;
+  --color-paper: #fffdf9; /* warm white */
+  --color-cream: #f8f3ea; /* ivory, to tell neighbouring sections apart */
+  --color-sand: #ede4d6; /* image placeholders */
+  --color-stone: #776a5e;
+  --color-ink: #1b1513;
+  --color-night: #15100e; /* warm near-black: the hero and the films */
+  --color-gold: #b8935a; /* antique gold: numbers, rules, highlights */
+  --color-gold-deep: #8c6a3a;
+  --color-ivory: #f8f1e6;
+
+  /* Sri Lankan wedding colours, kept deep and quiet: oxblood maroon, deep wine and parchment. */
+  --color-maroon: #6e1424; /* buttons and accents */
+  --color-maroon-deep: #2b0b12; /* section bars, footer, dark bands */
+  --color-parchment: #f1e7da; /* light panels */
 
   /* Wordmark only */
   --font-serif: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
@@ -31,6 +36,23 @@
     to {
       opacity: 1;
       transform: none;
+    }
+  }
+  /* Soft colour drifting behind Collections */
+  @keyframes blob-a {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(8vw, 6vh) scale(1.12);
+    }
+  }
+  @keyframes blob-b {
+    from {
+      transform: translate(0, 0) scale(1.05);
+    }
+    to {
+      transform: translate(-7vw, -5vh) scale(0.95);
     }
   }
   @keyframes drift {
@@ -110,6 +132,21 @@
 }
 
 @layer components {
+  /*
+   * Tape measure: the "How it works" timeline. Long ticks every 48px, short ticks every 8px.
+   * The gold fill on top of it grows with the scroll (see Process.tsx).
+   */
+  .tape {
+    background-color: var(--color-parchment);
+    background-image:
+      linear-gradient(to right, rgb(27 21 19 / 0.45) 1px, transparent 1px),
+      linear-gradient(to right, rgb(27 21 19 / 0.25) 1px, transparent 1px);
+    background-size:
+      48px 100%,
+      8px 42%;
+    background-repeat: repeat-x;
+  }
+
   /* Small uppercase label used throughout */
   .eyebrow {
     font-size: 0.8125rem;

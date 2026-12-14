@@ -162,11 +162,11 @@ export const sections: Section[] = [
         key: 'rows',
         label: 'Panels',
         itemTitle: (r) => r.label || 'Panel',
-        blank: () => ({ label: '', text: '', inset: 'detail-rings', insetAlt: '', image: 'bridal-couture', alt: '', position: '50% 50%', tone: '#d6cdbf' }),
+        blank: () => ({ label: '', text: '', inset: 'detail-rings', insetAlt: '', image: 'bridal-couture', alt: '', position: '50% 50%', tone: '#f1e7da' }),
         fields: [
           { kind: 'text', key: 'label', label: 'Label' },
           { kind: 'textarea', key: 'text', label: 'Text', rows: 3 },
-          { kind: 'color', key: 'tone', label: 'Panel colour' },
+          { kind: 'color', key: 'tone', label: 'Panel colour', help: 'The text turns light or dark by itself to stay readable.' },
           { kind: 'image', key: 'inset', label: 'Small photo' },
           { kind: 'text', key: 'insetAlt', label: 'Small photo description' },
           { kind: 'image', key: 'image', label: 'Large photo', positionKey: 'position' },
@@ -270,6 +270,19 @@ export const sections: Section[] = [
           { kind: 'text', key: 'alt', label: 'Photo description' },
         ],
       },
+    ],
+  },
+  {
+    id: 'compare',
+    title: 'Sketch and finished piece',
+    description: 'The slider at the end of “How it works”: a sketch and the gown made from it, with a line to drag between them. Use two photos taken from the same angle. Empty either photo to hide the slider.',
+    fields: [
+      heading(),
+      { kind: 'textarea', key: 'text', label: 'Text', rows: 3 },
+      { kind: 'text', key: 'beforeLabel', label: 'Label on the sketch' },
+      { kind: 'text', key: 'afterLabel', label: 'Label on the finished piece' },
+      photo('before', 'Sketch'),
+      photo('after', 'Finished piece'),
     ],
   },
   {

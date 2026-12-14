@@ -3,6 +3,7 @@ import { useContent } from '../content/context'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
 import { imageSrc, imageSrcSet } from '../components/ui/ParallaxImage'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
+import { Mandala } from '../components/ui/Mandala'
 
 /** Strength of the curve. ANGLE is the tilt of a card at the screen edge; DEPTH pulls the centre back. */
 const ANGLE = 34
@@ -20,6 +21,7 @@ export function Lookbook() {
   const section = useRef<HTMLElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
+  const word = useRef<HTMLDivElement>(null)
 
   // Curve: every frame, shape each card from where it sits on screen.
   useEffect(() => {
@@ -53,9 +55,8 @@ export function Lookbook() {
     mm.add('(min-width: 1024px) and (hover: hover) and (pointer: fine)', () => {
       const el = track.current!
       const distance = () => Math.max(0, el.scrollWidth - window.innerWidth)
-      gsap.to(el, {
-        x: () => -distance(),
-        ease: 'none',
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: section.current,
           start: 'top top',
@@ -65,8 +66,23 @@ export function Lookbook() {
           invalidateOnRefresh: true,
         },
       })
+      tl.to(el, { x: () => -distance() }, 0)
+      // The faint mandala behind turns slowly and drifts a little, so it reads as further away.
+      tl.to(word.current, { rotation: 60, x: () => -distance() * 0.12 }, 0)
     })
     return () => mm.revert()
+  }, [])
+
+  // Touch and small screens: the mandala turns and drifts with the swipe.
+  useEffect(() => {
+    const s = scroller.current
+    if (!s || !word.current || prefersReducedMotion()) return
+    const onScroll = () => {
+      if (window.matchMedia('(min-width: 1024px) and (hover: hover) and (pointer: fine)').matches) return
+      word.current!.style.transform = `translateX(${-s.scrollLeft * 0.12}px) rotate(${s.scrollLeft * 0.02}deg)`
+    }
+    s.addEventListener('scroll', onScroll, { passive: true })
+    return () => s.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
@@ -76,8 +92,21 @@ export function Lookbook() {
         ref={section}
         id="lookbook"
         aria-labelledby="lookbook-title"
-        className="overflow-hidden bg-cream pb-20 md:pb-28 lg:flex lg:h-svh lg:flex-col lg:pb-0"
+        className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#f8f3ea_0%,#f4e8da_55%,#efdcd0_100%)] pb-20 md:pb-28 lg:flex lg:h-svh lg:flex-col lg:pb-0"
       >
+        {/* A warm glow behind the photographs, like a lit stage, and a soft blush shadow at the corners. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_70%_55%_at_50%_62%,rgb(214_178_120/0.38),transparent_70%),radial-gradient(ellipse_45%_40%_at_0%_100%,rgb(110_20_36/0.08),transparent_70%),radial-gradient(ellipse_45%_40%_at_100%_0%,rgb(110_20_36/0.06),transparent_70%)]"
+        />
+        {/* Large faint mandala behind the photographs, drifting slower than the strip (decoration). */}
+        <div
+          ref={word}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[58%] left-[38%] -z-10 -translate-x-1/2 -translate-y-1/2 lg:top-[60%] lg:left-1/2"
+        >
+          <Mandala className="w-[150vw] text-gold opacity-25 sm:w-[110vw] lg:w-[min(70vw,62rem)]" />
+        </div>
         <div className="mx-auto w-full max-w-[1600px] px-5 pt-16 md:px-10 md:pt-20 lg:pt-24">
           <SectionHeading
             id="lookbook-title"

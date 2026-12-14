@@ -7,6 +7,7 @@ import { circle } from '../components/ui/Button'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
+import { Mandala } from '../components/ui/Mandala'
 
 export function Faq() {
   const { site, faq } = useContent()
@@ -15,7 +16,8 @@ export function Faq() {
   const base = useId()
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-paper">
+    <section id="faq" aria-labelledby="faq-title" className="relative isolate overflow-hidden bg-paper">
+      <Mandala className="absolute -right-[18rem] bottom-[-8rem] -z-10 w-[36rem] text-gold opacity-20 md:-right-[14rem] md:w-[42rem]" />
       <SectionBar index="08" label={faq.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading id="faq-title" lines={faq.heading} />
@@ -48,13 +50,13 @@ export function Faq() {
                       onClick={() => setOpen(isOpen ? null : i)}
                       className="grid w-full grid-cols-[3rem_1fr_auto] items-center gap-4 py-6 text-left md:grid-cols-[4rem_1fr_auto] md:py-7"
                     >
-                      <span className="text-[0.8125rem] text-stone tabular-nums">({String(i + 1).padStart(2, '0')})</span>
+                      <span className="text-[0.8125rem] text-maroon tabular-nums">({String(i + 1).padStart(2, '0')})</span>
                       <span className="text-[1.15rem] leading-snug tracking-[-0.02em] md:text-[1.35rem]">{f.q}</span>
                       <Plus
                         size={20}
                         strokeWidth={1.25}
                         aria-hidden="true"
-                        className={cn('transition-transform duration-500 ease-lux', isOpen && 'rotate-45')}
+                        className={cn('text-maroon transition-transform duration-500 ease-lux', isOpen && 'rotate-45')}
                       />
                     </button>
                   </h3>

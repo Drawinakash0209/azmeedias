@@ -17,6 +17,7 @@ import { ParallaxImage } from '../components/ui/ParallaxImage'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
+import { Mandala } from '../components/ui/Mandala'
 
 /**
  * `idle`   – filling in the form
@@ -136,8 +137,10 @@ export function Appointment({ preselectedType }: Props) {
   }
 
   return (
-    <section id="appointment" aria-labelledby="appointment-title" className="relative bg-cream">
+    <section id="appointment" aria-labelledby="appointment-title" className="relative isolate overflow-hidden bg-cream">
       <SectionBar index="09" label={appointment.bar} />
+      {/* A faint gold mandala, half off the left edge, behind the contact details. */}
+      <Mandala className="absolute top-[18%] -left-[20rem] -z-10 w-[40rem] text-gold opacity-25 md:-left-[16rem] md:w-[46rem] lg:top-[20%]" />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 md:px-10 md:pt-28">
         <SectionHeading id="appointment-title" lines={appointment.heading} />
       </div>
@@ -150,7 +153,7 @@ export function Appointment({ preselectedType }: Props) {
           <Reveal className="mt-12">
             <div className="flex flex-col gap-6">
               <a href={telUrl(site.phone) ?? '#contact'} className="group inline-flex items-center gap-5">
-                <span className="flex size-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 ease-lux group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                <span className="flex size-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 ease-lux group-hover:border-maroon group-hover:bg-maroon group-hover:text-ivory">
                   <Phone size={17} strokeWidth={1.25} aria-hidden="true" />
                 </span>
                 <span>
@@ -164,7 +167,7 @@ export function Appointment({ preselectedType }: Props) {
                 rel="noopener noreferrer"
                 className="group inline-flex items-center gap-5"
               >
-                <span className="flex size-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 ease-lux group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+                <span className="flex size-12 items-center justify-center rounded-full border border-ink/20 text-ink transition-colors duration-500 ease-lux group-hover:border-maroon group-hover:bg-maroon group-hover:text-ivory">
                   <MessageCircle size={18} strokeWidth={1.25} aria-hidden="true" />
                 </span>
                 <span>

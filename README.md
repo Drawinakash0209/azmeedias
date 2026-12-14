@@ -120,3 +120,7 @@ bridal-lace-hanger), Lucas T Photography (bridal-lace-mirror), Thomas AE (bridal
 Jennifer Kalenberg (bridal-party), Alok Verma (bridal-redgold), Bulbul Ahmed (bridal-sari),
 ola szkolda (bridal-sheer-fabric), Sou Jest (bridal-window), Nathan Dumlao (couple-bouquet),
 Jeremy Wong Weddings (couple-hands), Mohit Maru (couple-lehenga), Khadija Yousaf (detail-rings).
+
+Sketch and finished-piece slider placeholders: Europeana (compare-sketch, a fashion sketch of a
+strapless gown) and Sou Jest (compare-gown, a strapless gown on a dress form). They are not the same
+gown; replace them with a real sketch and the piece made from it (admin → *Sketch and finished piece*).

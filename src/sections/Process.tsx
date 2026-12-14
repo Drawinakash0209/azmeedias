@@ -5,6 +5,7 @@ import { ParallaxImage } from '../components/ui/ParallaxImage'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionBar, SectionHeading } from '../components/ui/SectionHeading'
 import { cn } from '../lib/cn'
+import { CompareSlider } from '../components/CompareSlider'
 
 /** Four ruled columns. A line draws across the top as the section scrolls into view. */
 export function Process() {
@@ -39,15 +40,16 @@ export function Process() {
         />
 
         <div data-steps className="relative mt-16 md:mt-24">
-          <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-ink/15">
-            <div data-progress className="h-full origin-left bg-ink" />
+          {/* A tape measure along the top, filling with gold as the steps scroll by. */}
+          <div aria-hidden="true" className="tape absolute inset-x-0 top-0 h-4 -translate-y-1/2 border-y border-ink/10">
+            <div data-progress className="h-full origin-left bg-gold/55 mix-blend-multiply" />
           </div>
 
           <ol className="grid md:grid-cols-[repeat(var(--steps),minmax(0,1fr))]" style={{ '--steps': Math.max(1, steps.length) } as CSSProperties}>
             {steps.map((s, i) => (
               <li key={i} className={cn('flex flex-col pt-8 pb-10 md:px-6 md:pb-0', i > 0 && 'border-t border-ink/15 md:border-t-0 md:border-l', i === 0 && 'md:pl-0', i === steps.length - 1 && 'md:pr-0')}>
                 <Reveal>
-                  <p className="text-[0.8125rem] text-stone tabular-nums">({String(i + 1).padStart(2, '0')})</p>
+                  <p className="text-[0.8125rem] text-maroon tabular-nums">({String(i + 1).padStart(2, '0')})</p>
                   <h3 className="mt-6 text-[1.6rem] leading-tight tracking-[-0.03em] md:text-[1.75rem]">{s.title}</h3>
                   <p className="mt-3 max-w-xs text-[0.9rem] leading-[1.6] text-stone">{s.text}</p>
                 </Reveal>
@@ -56,6 +58,8 @@ export function Process() {
             ))}
           </ol>
         </div>
+
+        <CompareSlider />
       </div>
     </section>
   )

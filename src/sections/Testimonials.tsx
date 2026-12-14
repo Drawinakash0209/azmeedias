@@ -30,7 +30,7 @@ export function Testimonials() {
           type="button"
           onClick={() => go(d)}
           aria-label={d < 0 ? 'Previous reviews' : 'Next reviews'}
-          className="flex size-12 items-center justify-center rounded-full border border-ink/30 transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-paper"
+          className="flex size-12 items-center justify-center rounded-full border border-ink/30 transition-colors duration-500 hover:border-maroon hover:bg-maroon hover:text-ivory"
         >
           {d < 0 ? <ArrowLeft size={17} strokeWidth={1.25} /> : <ArrowRight size={17} strokeWidth={1.25} />}
         </button>
@@ -39,7 +39,7 @@ export function Testimonials() {
   )
 
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="bg-cream">
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-parchment">
       <SectionBar index="07" label={reviews.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <SectionHeading id="reviews-title" lines={reviews.heading}

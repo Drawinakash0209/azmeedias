@@ -1,3 +1,4 @@
+import { Mandala } from '../components/ui/Mandala'
 import { useEffect, useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { gsap, prefersReducedMotion } from '../lib/gsap'
@@ -55,7 +56,8 @@ export function Intro() {
   // "Our approach" sits in a circle, first word on its own line.
   const [first, ...rest] = intro.approachButton.split(' ')
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-paper">
+    <section id="about" aria-labelledby="about-title" className="relative isolate overflow-hidden bg-paper">
+      <Mandala className="absolute top-24 -right-[18rem] -z-10 w-[36rem] text-gold opacity-20 md:top-32 md:-right-[16rem] md:w-[44rem]" />
       <SectionBar index="01" label={intro.bar} />
       <div className="mx-auto max-w-[1600px] px-5 pt-20 pb-24 md:px-10 md:pt-28 md:pb-32">
         <Statement statement={intro.statement} />
